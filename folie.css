@@ -1,0 +1,139 @@
+/* Turnier-Folie 1920 × 1080. Farben aus der Bauanleitung FAB-071-01. */
+:root {
+  --nacht: #0A110D; --tief: #132A1D; --lee: #2E9E52; --kraft: #7CEB9A;
+  --violett: #6B45C9; --flieder: #B9A0F5; --gold: #C9A24E; --perg: #ECE4CC;
+  --mut: #9DB3A4; --linie: #234a33;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+body { width: 100vw; height: 100vh; font-family: Inter, system-ui, sans-serif; color: var(--perg); }
+#buehne { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+.ebene { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+.ebene.an { opacity: 1; visibility: visible; transition: opacity .45s ease, visibility 0s; }
+.effekt-ebene { opacity: 1; visibility: visible; pointer-events: none; z-index: 20; }
+.deckend { background: var(--nacht); }
+[data-leer="1"] { display: none !important; }
+
+/* ---------- Rahmen (Turnier, Pause) ---------- */
+#rahmen-flaeche { position: absolute; inset: 0; }
+.kopf { position: absolute; left: 40px; right: 40px; top: 0; height: 104px; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.kopf-titel { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 46px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .5px; }
+.kopf-rechts { display: flex; align-items: center; gap: 22px; white-space: nowrap; }
+.kopf-runde { font-size: 30px; font-weight: 600; color: var(--flieder); }
+.kopf-unter { font-size: 24px; color: var(--mut); }
+.kopf-unter::before { content: "·"; margin-right: 22px; color: var(--linie); }
+.pause-marke { display: none; font-family: Cinzel, serif; font-weight: 700; font-size: 24px; color: var(--nacht); background: var(--gold); padding: 4px 18px 2px; border-radius: 8px; letter-spacing: 2px; }
+
+.namensschild { position: absolute; top: 470px; width: 516px; height: 40px; display: flex; align-items: baseline; gap: 14px; padding: 0 6px; font-size: 26px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.namensschild.links { left: 40px; }
+.namensschild.rechts { left: 1364px; }
+.namensschild .rolle { font-size: 18px; font-weight: 500; color: var(--flieder); text-transform: uppercase; letter-spacing: 1.5px; }
+
+.tafel { position: absolute; top: 526px; width: 516px; height: 466px; border-radius: 16px; background: linear-gradient(180deg, #132A1D, #0F2117); border: 2px solid var(--linie); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; gap: 14px; }
+.tafel.links { left: 40px; }
+.tafel.rechts { left: 1364px; }
+.tafel-name { font-family: Cinzel, serif; font-weight: 700; font-size: 34px; line-height: 1.15; color: var(--perg); }
+.tafel-gross { font-family: Cinzel, serif; font-weight: 700; font-size: 54px; line-height: 1.1; color: var(--gold); }
+.tafel-mittel { font-size: 28px; color: var(--perg); }
+.tafel-klein { font-size: 22px; color: var(--mut); line-height: 1.35; }
+.tafel-normal, .tafel-pause { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.tafel-pause { display: none; }
+.tafel-pause-titel { font-family: Cinzel, serif; font-weight: 700; font-size: 80px; color: var(--perg); line-height: 1; }
+.tafel-pause .tafel-gross { font-family: Inter, sans-serif; font-weight: 600; font-size: 34px; color: var(--flieder); }
+
+.wappen { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.wappen svg { width: 100%; height: auto; display: block; }
+.wappen .rr { font-family: Cinzel, serif; font-weight: 700; color: var(--gold); border: 3px solid var(--gold); border-radius: 8px; padding: 2px 16px 0; font-size: 34px; line-height: 1.25; }
+.wappen img { width: 100%; height: auto; display: block; }
+.wappen.gross { width: 170px; }
+.wappen.gross .rr { font-size: 46px; border-width: 4px; }
+
+.mitte-pause { position: absolute; left: 576px; top: 128px; width: 768px; height: 864px; border-radius: 14px; background: radial-gradient(ellipse at 50% 80%, #2a1c55 0%, #0E1A13 65%); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
+.mp-titel { font-family: Cinzel, serif; font-weight: 700; font-size: 110px; color: var(--perg); line-height: 1; }
+.mp-text { font-size: 38px; font-weight: 600; color: var(--flieder); padding: 0 40px; }
+
+.fuss { position: absolute; left: 40px; right: 40px; bottom: 0; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 30px; font-size: 22px; color: var(--mut); border-top: 1px solid var(--linie); white-space: nowrap; }
+.fuss .preis b, .preis b { color: var(--gold); font-weight: 600; }
+.technik { letter-spacing: .4px; }
+
+/* Pause-Zustand */
+#buehne.modus-pause .pause-marke { display: inline-block; }
+#buehne.modus-pause .tafel-pause { display: flex; }
+#buehne.modus-pause .tafel-normal { display: none; }
+#buehne.modus-pause.pause-deckend .mitte-pause { display: flex; }
+#buehne.modus-pause.pause-deckend .tafel-pause { display: none; }
+#buehne.modus-pause.pause-deckend .tafel-normal { display: flex; }
+
+/* Platzhalter in den Aussparungen: nur in der Vorschau oder mit ?platzhalter=1 */
+.platzhalter { position: absolute; display: none; align-items: center; justify-content: center; text-align: center; font-size: 26px; color: #ffffffaa; border-radius: 14px; background: repeating-linear-gradient(45deg, #2b3a33 0 22px, #24312b 22px 44px); }
+.p-mitte { left: 576px; top: 128px; width: 768px; height: 864px; }
+.p-links { left: 40px; top: 128px; width: 516px; height: 330px; }
+.p-rechts { left: 1364px; top: 128px; width: 516px; height: 330px; padding: 20px; }
+#buehne.platzhalter-an .platzhalter { display: flex; }
+#buehne.platzhalter-an.modus-pause.pause-deckend .p-mitte { display: none; }
+
+/* ---------- Intro ---------- */
+#intro { background:
+  repeating-conic-gradient(#ffffff07 0 25%, transparent 0 50%) 0 0 / 240px 240px,
+  var(--nacht); }
+.intro-glanz { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 88%, #3a2470cc 0%, #0A110D00 70%); }
+.intro-glanz.gold { background: radial-gradient(ellipse 70% 55% at 50% 60%, #6b542055 0%, #0A110D00 70%); }
+.intro-inhalt { position: absolute; left: 0; right: 0; top: 120px; bottom: 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.intro-titel { font-family: Cinzel, serif; font-weight: 700; font-size: 112px; line-height: 1.02; margin-top: 30px; max-width: 1600px; color: var(--perg); }
+.intro-los { margin-top: 56px; font-size: 46px; font-weight: 600; color: var(--flieder); letter-spacing: 2px; }
+.intro-uhr { font-weight: 600; font-size: 190px; line-height: 1; color: var(--kraft); text-shadow: 0 0 60px #6B45C9; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.intro-fuss { bottom: 10px; }
+
+/* ---------- Sieger ---------- */
+#sieger { background: repeating-conic-gradient(#ffffff05 0 25%, transparent 0 50%) 0 0 / 240px 240px, var(--nacht); }
+.sieger-kopf { position: absolute; left: 0; right: 0; top: 50px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.sieger-kopf .wappen { width: 110px; }
+.sieger-kopf .wappen .rr { font-size: 26px; }
+.sieger-turnier { font-family: Cinzel, serif; font-weight: 700; font-size: 34px; color: var(--mut); margin-top: 6px; }
+.sieger-titel { font-family: Cinzel, serif; font-weight: 700; font-size: 92px; color: var(--gold); line-height: 1; }
+.podest { position: absolute; left: 0; right: 0; top: 420px; height: 470px; display: flex; justify-content: center; align-items: flex-end; gap: 40px; }
+.platz { width: 470px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.podest::after { content: ""; position: absolute; left: 300px; right: 300px; bottom: -2px; height: 2px; background: linear-gradient(90deg, transparent, #C9A24E88, transparent); }
+.platz-zahl { font-family: Cinzel, serif; font-weight: 700; font-size: 80px; line-height: 1; }
+.platz-name { font-size: 46px; font-weight: 700; margin: 12px 0 18px; max-width: 470px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--perg); }
+.sockel { width: 100%; border-radius: 14px 14px 0 0; border: 2px solid; border-bottom: none; }
+.p1 .sockel { height: 230px; border-color: var(--gold); background: linear-gradient(180deg, #C9A24E40, #C9A24E08); box-shadow: 0 0 60px #C9A24E33; }
+.p2 .sockel { height: 160px; border-color: var(--flieder); background: linear-gradient(180deg, #B9A0F530, #B9A0F505); }
+.p3 .sockel { height: 110px; border-color: var(--lee); background: linear-gradient(180deg, #2E9E5240, #2E9E5205); }
+.p1 .platz-zahl { color: var(--gold); font-size: 104px; }
+.p1 .platz-name { font-size: 58px; color: var(--gold); }
+.p2 .platz-zahl { color: var(--flieder); }
+.p3 .platz-zahl { color: var(--kraft); }
+.platz-krone { width: 120px; margin-bottom: 8px; }
+.platz-krone svg { width: 100%; height: auto; display: block; }
+.sieger-preis { position: absolute; left: 0; right: 0; top: 912px; text-align: center; font-size: 40px; }
+.sieger-fuss { bottom: 0; }
+#sieger.an .platz { animation: aufstieg .8s cubic-bezier(.2,.8,.2,1) both; }
+#sieger.an .p3 { animation-delay: .5s; }
+#sieger.an .p2 { animation-delay: 1.1s; }
+#sieger.an .p1 { animation-delay: 1.8s; }
+#sieger.an .sieger-titel { animation: glanz 1.4s ease-out 1.8s both; }
+@keyframes aufstieg { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+@keyframes glanz { 0% { text-shadow: 0 0 0 #C9A24E00; } 40% { text-shadow: 0 0 50px #C9A24Ecc; } 100% { text-shadow: 0 0 18px #C9A24E44; } }
+.platz.leer { visibility: hidden; }
+
+/* ---------- Effekte ---------- */
+.fx-text { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.fx-text span { font-family: Cinzel, serif; font-weight: 700; font-size: 170px; color: var(--perg); padding: 10px 70px 0; border-radius: 26px;
+  background: #0A110Dd9; border: 4px solid var(--violett); box-shadow: 0 0 80px #6B45C9aa, inset 0 0 40px #6B45C955;
+  text-shadow: 0 0 40px #6B45C9; animation: fxText 2.4s cubic-bezier(.2,.9,.2,1) forwards; white-space: nowrap; }
+.fx-text.gold span { border-color: var(--gold); box-shadow: 0 0 80px #C9A24Eaa, inset 0 0 40px #C9A24E44; text-shadow: 0 0 40px #C9A24E; color: var(--gold); }
+.fx-text.gruen span { border-color: var(--kraft); box-shadow: 0 0 80px #2E9E52aa, inset 0 0 40px #2E9E5244; text-shadow: 0 0 40px #2E9E52; font-size: 120px; }
+.fx-bild { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.fx-bild img { max-width: 900px; max-height: 700px; animation: fxText 2.4s cubic-bezier(.2,.9,.2,1) forwards; }
+@keyframes fxText {
+  0% { opacity: 0; transform: scale(.6); }
+  14% { opacity: 1; transform: scale(1.06); }
+  22% { transform: scale(1); }
+  80% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.04); }
+}
+.fx-konfetti { position: absolute; inset: 0; }
+
+#messung { position: absolute; right: 10px; top: 10px; z-index: 30; display: none; font: 600 22px Inter, sans-serif; background: #000c; color: #7CEB9A; padding: 8px 14px; border-radius: 8px; }
+#buehne.messen #messung { display: block; }

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Turnier-Folie</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="schriften/schriften.css">
+<link rel="stylesheet" href="folie.css">
+<script src="config.js"></script>
+<script src="effekte/effekte.js"></script>
+<script src="verbindung.js"></script>
+</head>
+<body>
+<div id="buehne" class="modus-aus">
+
+  <!-- TURNIER und PAUSE: Rahmen mit durchsichtigen Aussparungen -->
+  <section id="rahmen" class="ebene">
+    <svg id="rahmen-flaeche" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    <header class="kopf">
+      <div class="kopf-titel" data-feld="turnier"></div>
+      <div class="kopf-rechts">
+        <span class="pause-marke">Pause</span>
+        <span class="kopf-runde" data-feld="runde"></span>
+        <span class="kopf-unter" data-feld="untertitel"></span>
+      </div>
+    </header>
+    <div class="namensschild links"><span class="rolle">Moderation</span><span data-feld="streamer"></span></div>
+    <div class="namensschild rechts"><span class="rolle">Co-Moderation</span><span data-feld="comod"></span></div>
+    <div class="tafel links">
+      <div class="wappen"></div>
+      <div class="tafel-name" data-feld="turnier"></div>
+      <div class="tafel-klein">Live auf chess.com</div>
+    </div>
+    <div class="tafel rechts">
+      <div class="tafel-pause">
+        <div class="tafel-pause-titel">Pause</div>
+        <div class="tafel-gross" data-feld="pauseText"></div>
+      </div>
+      <div class="tafel-normal">
+        <div class="tafel-gross" data-feld="runde"></div>
+        <div class="tafel-mittel" data-feld="untertitel"></div>
+        <div class="tafel-klein" data-feld="hinweis"></div>
+      </div>
+    </div>
+    <div class="mitte-pause">
+      <div class="mp-wappen wappen"></div>
+      <div class="mp-titel">Pause</div>
+      <div class="mp-text" data-feld="pauseText"></div>
+    </div>
+    <div class="platzhalter p-mitte">chess.com · Brett mit Namen und Uhren</div>
+    <div class="platzhalter p-links">Kamera Streamer</div>
+    <div class="platzhalter p-rechts">Discord-Pegel / Kamera Co-Moderation</div>
+    <footer class="fuss">
+      <span class="technik">Turnier-Technik: Wolfkind</span>
+      <span class="preis"><b data-feld="preis"></b></span>
+      <span>Spiel auf chess.com</span>
+    </footer>
+  </section>
+
+  <!-- INTRO -->
+  <section id="intro" class="ebene deckend">
+    <div class="intro-glanz"></div>
+    <div class="intro-inhalt">
+      <div class="wappen gross"></div>
+      <div class="intro-titel" data-feld="turnier"></div>
+      <div class="intro-los">Gleich geht's los</div>
+      <div class="intro-uhr" id="countdown">00:00</div>
+    </div>
+    <footer class="fuss intro-fuss">
+      <span>Moderation: <span data-feld="streamer"></span> und <span data-feld="comod"></span></span>
+      <span class="preis"><b data-feld="preis"></b></span>
+      <span>Spiel auf chess.com</span>
+    </footer>
+  </section>
+
+  <!-- SIEGER -->
+  <section id="sieger" class="ebene deckend">
+    <div class="intro-glanz gold"></div>
+    <div class="sieger-kopf">
+      <div class="wappen"></div>
+      <div class="sieger-turnier" data-feld="turnier"></div>
+      <div class="sieger-titel">Die Sieger</div>
+    </div>
+    <div class="podest">
+      <div class="platz p2"><div class="platz-zahl">2</div><div class="platz-name" data-sieger="1"></div><div class="sockel"></div></div>
+      <div class="platz p1"><div class="platz-krone wappen-krone"></div><div class="platz-zahl">1</div><div class="platz-name" data-sieger="0"></div><div class="sockel"></div></div>
+      <div class="platz p3"><div class="platz-zahl">3</div><div class="platz-name" data-sieger="2"></div><div class="sockel"></div></div>
+    </div>
+    <div class="sieger-preis preis"><b data-feld="preis"></b></div>
+    <footer class="fuss sieger-fuss">
+      <span class="technik">Turnier-Technik: Wolfkind</span>
+      <span>Spiel auf chess.com</span>
+    </footer>
+  </section>
+
+  <!-- EFFEKTE: liegen über allem -->
+  <div id="effekte" class="ebene effekt-ebene"></div>
+  <div id="messung"></div>
+</div>
+<script src="folie.js"></script>
+</body>
+</html>
