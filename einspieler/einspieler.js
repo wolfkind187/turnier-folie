@@ -1,9 +1,10 @@
 // Logo-Intro: etwa 7 Sekunden, drei Schläge. Nutzt das echte Club-Logo, zerlegt in Ebenen (werkzeug/logo-zerlegen.js).
-// 0–1 s Figuren fallen aufs Brett (Schlag 1 bei 1,0 s), stehen kurz · 1,9 s Figuren springen weg, Logo schlägt ein (Schlag 2 bei 2,45 s)
+// 0–1 s Figuren fallen aufs Brett (Schlag 1 bei 1,0 s) und bleiben stehen · ab 1,2 s stürzt der Block von oben herab, die Figuren beben
+// · der Einschlag des Blocks (Schlag 2 bei 2,45 s) schleudert die Figuren nach außen weg
 // 3,5 s Krone fällt auf ihren Platz, violetter Blitz (Schlag 3 bei 4,15 s) · ab 4,7 s Goldglanz, Logo steht ruhig · 6,2–6,9 s Ausblenden.
 (function () {
   const BASIS = 'einspieler/';
-  const T = { schlag1: 1000, wegspringen: 1900, schlag2: 2450, krone: 3500, schlag3: 4150, glanz: 4700, aus: 6200, ende: 6900 };
+  const T = { schlag1: 1000, blockStart: 1200, beben: 1450, schlag2: 2450, krone: 3500, schlag3: 4150, glanz: 4700, aus: 6200, ende: 6900 };
   // Ebenen im 1024er Original (aus ebenen.json), von hinten nach vorn
   const EBENEN = [
     { n: 'lorbeer-links', x: 151, y: 250, w: 222, h: 525 },
@@ -180,24 +181,38 @@
       ani(schatten, [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], fallStart, fall, 'cubic-bezier(.55,.06,.68,.53)');
       staub(f.x, BODEN, T.schlag1);
       funken(f.x, BODEN - 6, 7, T.schlag1, 1);
-      // 2) Figuren springen weg
-      const richtung = f.x < 960 ? -1 : 1;
-      const weit = (260 + Math.abs(f.x - 960) * 1.1) * richtung;
+      // Warten auf den Block: die Figuren beben immer stärker, je näher er kommt
+      const r = i % 2 ? 1 : -1, bild = d.firstChild;
+      ani(bild, [
+        { transform: 'translateY(0) rotate(0deg)' }, { transform: `translateY(-2px) rotate(${r * .8}deg)`, offset: .15 },
+        { transform: `translateY(0) rotate(${-r * .8}deg)`, offset: .3 }, { transform: `translateY(-4px) rotate(${r * 1.6}deg)`, offset: .45 },
+        { transform: `translateY(0) rotate(${-r * 1.8}deg)`, offset: .6 }, { transform: `translateY(-7px) rotate(${r * 2.8}deg)`, offset: .75 },
+        { transform: `translateY(-2px) rotate(${-r * 3.2}deg)`, offset: .9 }, { transform: `translateY(-9px) rotate(${r * 3.6}deg)` }
+      ], T.beben, T.schlag2 - T.beben, 'linear', { fill: 'none' });
+      // 2) Der Einschlag schleudert die Figuren nach außen weg (die mittleren zuerst)
+      const richtung = f.x < 1040 ? -1 : 1;
+      const weit = (420 + Math.abs(f.x - 1000) * 1.3) * richtung;
+      const los = T.schlag2 + Math.round(Math.abs(f.x - 1040) / 12);
       ani(d, [
-        { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
-        { transform: `translate(${weit * .5}px,-260px) rotate(${richtung * 18}deg)`, opacity: 1, offset: .45 },
-        { transform: `translate(${weit}px,140px) rotate(${richtung * 38}deg)`, opacity: 0 }
-      ], T.wegspringen + i * 25, 620, 'cubic-bezier(.3,.6,.5,1)', { fill: 'forwards' });
-      ani(schatten, [{ opacity: 1 }, { opacity: 0 }], T.wegspringen, 280, 'linear', { fill: 'forwards' });
+        { transform: 'translate(0,0) rotate(0deg)', opacity: 1, easing: 'cubic-bezier(.15,.8,.4,1)' },
+        { transform: `translate(${weit * .55}px,-300px) rotate(${richtung * 30}deg)`, opacity: 1, offset: .45, easing: 'cubic-bezier(.5,0,.8,.5)' },
+        { transform: `translate(${weit}px,180px) rotate(${richtung * 70}deg)`, opacity: 0 }
+      ], los, 700, 'linear', { fill: 'forwards' });
+      ani(schatten, [{ opacity: 1 }, { opacity: 0 }], T.schlag2, 200, 'linear', { fill: 'forwards' });
+      staub(f.x, BODEN, los);
+      funken(f.x, BODEN - 40, 5, los, 1.1);
     });
     wackeln(T.schlag1, 1.2);
-    ani(brettDunkel, [{ opacity: 0 }, { opacity: .55 }], T.wegspringen, 700, 'ease-out');
+    // Brett dunkelt ab, während der Block kommt, und nach dem Einschlag ganz
+    ani(brettDunkel, [{ opacity: 0 }, { opacity: .3, offset: (T.schlag2 - T.blockStart) / (T.schlag2 + 700 - T.blockStart) }, { opacity: .55 }], T.blockStart, T.schlag2 + 700 - T.blockStart, 'ease-out');
 
     // 2) Logo: König mit Stein schlägt aus der Mitte ein
     const E = ebenenEl;
-    { const s = T.wegspringen + 150, rein = T.schlag2 - s, ges = rein + 180;
-      ani(E.koenig, [{ transform: 'scale(2.6)', easing: 'cubic-bezier(.55,.06,.68,.53)' }, { transform: 'scale(.96)', offset: rein / ges, easing: 'cubic-bezier(.3,.7,.4,1)' }, { transform: 'scale(1)' }], s, ges);
-      ani(E.koenig, [{ opacity: 0 }, { opacity: 1 }], s, Math.round(rein * .4), 'ease-out'); }
+    // Der Block stürzt von oben herab, erst langsam, dann immer schneller, und setzt genau bei Schlag 2 auf
+    { const s = T.blockStart, rein = T.schlag2 - s, ges = rein + 180;
+      ani(E.koenig, [{ transform: 'translateY(-950px) scale(1.35) rotate(-6deg)', easing: 'cubic-bezier(.45,0,.9,.5)' },
+        { transform: 'translateY(0) scale(.96) rotate(0deg)', offset: rein / ges, easing: 'cubic-bezier(.3,.7,.4,1)' }, { transform: 'translateY(0) scale(1) rotate(0deg)' }], s, ges);
+      ani(E.koenig, [{ opacity: 0 }, { opacity: 1 }], s, 200, 'ease-out'); }
     ani(welle, [{ transform: 'scale(.25)', opacity: .9 }, { transform: 'scale(1.9)', opacity: 0 }], T.schlag2, 850, 'cubic-bezier(.1,.6,.3,1)', { fill: 'forwards' });
     wackeln(T.schlag2, 1.6);
     funken(960, 760, 16, T.schlag2, 1.4);

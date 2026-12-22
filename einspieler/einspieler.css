@@ -18,7 +18,7 @@
 
 /* Figuren */
 .es-figur { position: absolute; transform-origin: 50% 100%; will-change: transform, opacity; }
-.es-figur img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 14px #000c); }
+.es-figur img { transform-origin: 50% 100%; display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 14px #000c); }
 .es-schatten { position: absolute; height: 26px; border-radius: 50%; background: radial-gradient(ellipse, #000d 0%, #0000 70%); transform-origin: 50% 50%; will-change: transform, opacity; }
 .es-staub { position: absolute; opacity: 0; width: 220px; height: 90px; border-radius: 50%; background: radial-gradient(ellipse, #cdbf9a66 0%, #8a7d5e33 40%, #0000 70%); will-change: transform, opacity; }
 .es-funke { position: absolute; opacity: 0; width: 6px; height: 6px; border-radius: 50%; background: #ffe7a3; box-shadow: 0 0 8px 2px #C9A24Ecc; will-change: transform, opacity; }
