@@ -88,25 +88,43 @@
     [{ datei: 1, tempo: 1.0, laut: 0.95 }],
     [{ datei: 0, tempo: 0.86, laut: 0.8 }, { datei: 1, tempo: 0.86, laut: 0.8 }]
   ];
-  function ton(nr, mitTon) {
+  // Wann der Knall in der Datei kommt (gemessen 2026-12-23: lautester Punkt). So viel früher wird der Ton gestartet,
+  // damit der Knall genau im Bild des Aufschlags liegt. Bei tieferem Tempo kommt er entsprechend später.
+  const KNALL_MS = [33, 140];
+  const vorlauf = t => KNALL_MS[t.datei] / t.tempo;
+  function tonStarten(t, halten, aus) {
+    const a = toene[t.datei].cloneNode();
+    a.preservesPitch = false; a.mozPreservesPitch = false; a.webkitPreservesPitch = false;
+    a.playbackRate = t.tempo; // kleiner als 1 = tiefer
+    a.volume = t.laut;
+    a.play().catch(() => {});
+    // Jeder Ton ist 3 s lang: nach gut 1 s sanft ausklingen (das Finale etwas länger), damit sich die Schläge nicht stauen
+    setTimeout(() => {
+      const start = performance.now();
+      const leiser = setInterval(() => {
+        const p = (performance.now() - start) / aus;
+        if (p >= 1) { clearInterval(leiser); a.pause(); return; }
+        a.volume = t.laut * (1 - p);
+      }, 40);
+    }, halten);
+  }
+  // Töne an der Bild-Uhr der Animation ausrichten, nicht an einer eigenen Uhr: Startet das Bild (z. B. in OBS) später,
+  // kommen die Töne genauso später. Jedes Bild prüfen, ob ein Ton fällig ist.
+  function toeneTakten(takt, nr, mitTon) {
     if (!mitTon) return;
-    TONPLAN[nr].forEach(t => {
-      const a = toene[t.datei].cloneNode();
-      a.preservesPitch = false; a.mozPreservesPitch = false; a.webkitPreservesPitch = false;
-      a.playbackRate = t.tempo; // kleiner als 1 = tiefer
-      a.volume = t.laut;
-      a.play().catch(() => {});
-      // Jeder Ton ist 3 s lang: nach gut 1 s sanft ausklingen (das Finale etwas länger), damit sich die Schläge nicht stauen
-      const halten = nr === 2 ? 1300 : 1000, aus = nr === 2 ? 1000 : 700;
-      setTimeout(() => {
-        const start = performance.now();
-        const leiser = setInterval(() => {
-          const p = (performance.now() - start) / aus;
-          if (p >= 1) { clearInterval(leiser); a.pause(); return; }
-          a.volume = t.laut * (1 - p);
-        }, 40);
-      }, halten);
-    });
+    const faellig = [];
+    [T.schlag1, T.schlag2, T.schlag3].forEach((zeit, i) => TONPLAN[i].forEach(t =>
+      faellig.push({ ab: zeit - vorlauf(t), t, halten: i === 2 ? 1300 : 1000, aus: i === 2 ? 1000 : 700 })));
+    (function bild() {
+      if (nr !== laufNr || !faellig.length) return;
+      const jetzt = takt.currentTime;
+      if (jetzt !== null && takt.playState !== 'paused') {
+        for (let k = faellig.length - 1; k >= 0; k--) {
+          if (jetzt >= faellig[k].ab) { const f = faellig.splice(k, 1)[0]; if (jetzt - f.ab < 400) tonStarten(f.t, f.halten, f.aus); }
+        }
+      }
+      requestAnimationFrame(bild);
+    })();
   }
 
   function funken(x, y, anzahl, start, staerke) {
@@ -149,7 +167,7 @@
     wurzel.classList.add('laeuft');
 
     // Einblenden
-    ani(wurzel, [{ opacity: 0 }, { opacity: 1, offset: .03 }, { opacity: 1, offset: T.aus / T.ende }, { opacity: 0 }], 0, T.ende);
+    const takt = ani(wurzel, [{ opacity: 0 }, { opacity: 1, offset: .03 }, { opacity: 1, offset: T.aus / T.ende }, { opacity: 0 }], 0, T.ende);
 
     // 1) Figuren fallen (alle landen zugleich bei Schlag 1)
     figurenEl.forEach(({ f, d, schatten, breite }, i) => {
@@ -178,7 +196,8 @@
     // 2) Logo: König mit Stein schlägt aus der Mitte ein
     const E = ebenenEl;
     { const s = T.wegspringen + 150, rein = T.schlag2 - s, ges = rein + 180;
-      ani(E.koenig, [{ transform: 'scale(2.6)', opacity: 0, easing: 'cubic-bezier(.55,.06,.68,.53)' }, { transform: 'scale(.96)', opacity: 1, offset: rein / ges, easing: 'cubic-bezier(.3,.7,.4,1)' }, { transform: 'scale(1)', opacity: 1 }], s, ges); }
+      ani(E.koenig, [{ transform: 'scale(2.6)', easing: 'cubic-bezier(.55,.06,.68,.53)' }, { transform: 'scale(.96)', offset: rein / ges, easing: 'cubic-bezier(.3,.7,.4,1)' }, { transform: 'scale(1)' }], s, ges);
+      ani(E.koenig, [{ opacity: 0 }, { opacity: 1 }], s, Math.round(rein * .4), 'ease-out'); }
     ani(welle, [{ transform: 'scale(.25)', opacity: .9 }, { transform: 'scale(1.9)', opacity: 0 }], T.schlag2, 850, 'cubic-bezier(.1,.6,.3,1)', { fill: 'forwards' });
     wackeln(T.schlag2, 1.6);
     funken(960, 760, 16, T.schlag2, 1.4);
@@ -205,8 +224,8 @@
     wackeln(T.schlag3, 1);
     funken(960, 190, 10, T.schlag3, .8);
 
-    // Töne zeitgenau
-    [T.schlag1, T.schlag2, T.schlag3].forEach((t, i) => setTimeout(() => { if (nr === laufNr) ton(i, mitTon); }, t - 15));
+    // Töne im Takt der Bilder
+    toeneTakten(takt, nr, mitTon);
 
     // 4) Goldglanz über das Logo
     const SCHRAEG = 'skewX(-18deg)';
