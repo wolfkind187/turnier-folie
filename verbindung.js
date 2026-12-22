@@ -41,6 +41,8 @@
 
   // Ably verlangt bei diesem Tarif eine Kennung je Gerät. Feste Kennungen: alle Folien zählen als ein Nutzer, das Cockpit als einer.
   const kennung = s => (s && s === E.sende) ? 'cockpit' : 'folie';
+  // Hört dieses Cockpit selbst zu? Dann zählt Ably es als Zuhörer mit; beim Folien-Zählen abziehen.
+  let eigenesOhr = false;
 
   function lesen(nachricht) {
     let d = nachricht && nachricht.data;
@@ -56,7 +58,7 @@
     function auf() {
       if (quelle) quelle.close();
       quelle = new EventSource(url);
-      quelle.onopen = () => { letzteNachricht = Date.now(); onStatus && onStatus('verbunden'); };
+      quelle.onopen = () => { letzteNachricht = Date.now(); if (schluessel === E.sende) eigenesOhr = true; onStatus && onStatus('verbunden'); };
       quelle.onmessage = ev => {
         letzteNachricht = Date.now();
         let n; try { n = JSON.parse(ev.data); } catch (e) { return; }
@@ -68,6 +70,7 @@
           let t = ev.data; try { t = JSON.parse(ev.data).message; } catch (e) {}
           onStatus && onStatus('fehler', t);
         } else {
+          if (schluessel === E.sende) eigenesOhr = false;
           onStatus && onStatus('getrennt');
         }
       });
@@ -103,7 +106,9 @@
     if (!r.ok) throw new Error('Status ' + r.status);
     const j = await r.json();
     const m = (j.status && j.status.occupancy && j.status.occupancy.metrics) || {};
-    return Math.max(0, (m.subscribers || 0) - (m.publishers || 0));
+    // Echtes Ably zählt Zuhören nie als Sender: Folien = alle Zuhörer minus das eigene Ohr dieses Cockpits.
+    // (Sind zwei Cockpits offen, zählt das zweite als eine Folie mit.)
+    return Math.max(0, (m.subscribers || 0) - (m.publishers || 0) - (eigenesOhr ? 1 : 0));
   }
 
   window.Verbindung = { E, uhr, jetzt, uhrStellen, zuhoeren, senden, folienZaehlen, schluesselOk };

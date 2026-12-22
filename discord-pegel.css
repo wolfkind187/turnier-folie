@@ -31,7 +31,7 @@ img[class*="Voice_avatarSpeaking"], .voice-state .avatar.speaking {
 /* Namen ausblenden: der Name steht schon auf der Folie */
 div[class*="Voice_user"], span[class*="Voice_name"], .voice-state .user { display: none !important; }
 
-/* Nur den Co-Moderator zeigen, nicht alle im Sprachkanal: die nächste Zeile wird vom
-   Turnier-Technik-Projekt mit der Discord-Nutzer-ID des Co-Moderators ausgefüllt.
-   Ohne sie sieht man alle Personen im Sprachkanal nebeneinander. */
-/* NUR-CO-MODERATOR */
+/* Nur den Co-Moderator zeigen, nicht alle im Sprachkanal (Discord-Nutzer-ID 901827279477407804).
+   Erkannt an der Nutzer-ID im Eintrag oder in der Adresse seines Profilbilds. */
+li[class*="Voice_voiceState"]:not([data-userid="901827279477407804"]):not(:has(img[src*="/901827279477407804/"])),
+.voice-state:not([data-userid="901827279477407804"]):not(:has(img[src*="/901827279477407804/"])) { display: none !important; }
