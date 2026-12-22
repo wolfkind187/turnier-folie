@@ -1,0 +1,16 @@
+/* Übergang (Stinger) beim Umschalten, etwa 1 s. Bewegt nur transform und opacity. */
+#uebergang { position: absolute; inset: 0; z-index: 16; display: none; overflow: hidden; pointer-events: none; }
+#uebergang.laeuft { display: block; }
+.ue-vorhang { position: absolute; left: -420px; top: -120px; width: 2760px; height: 1320px; background: #0A110D;
+  transform: translateX(-3000px) skewX(-14deg); will-change: transform;
+  box-shadow: inset 0 0 220px #000a; }
+.ue-vorhang::before, .ue-vorhang::after { content: ''; position: absolute; top: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, #C9A24E00 0%, #E9CF86 30%, #C9A24E 70%, #C9A24E00 100%);
+  box-shadow: 0 0 18px 2px #C9A24E88; }
+.ue-vorhang::before { left: 0; }
+.ue-vorhang::after { right: 0; }
+.ue-mitte { position: absolute; left: 50%; top: 50%; width: 380px; height: 380px; margin: -190px 0 0 -190px; perspective: 1200px; }
+.ue-logo { display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; will-change: transform, opacity;
+  filter: drop-shadow(0 8px 24px #000c); }
+.ue-blitz { position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%;
+  background: radial-gradient(circle, #FFF3CFcc 0%, #E9CF8666 14%, #C9A24E22 36%, #C9A24E00 62%); opacity: 0; will-change: transform, opacity; }

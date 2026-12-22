@@ -1,9 +1,9 @@
-// Logo-Intro: 4 Sekunden, drei Schläge. Nutzt das echte Club-Logo, zerlegt in Ebenen (werkzeug/logo-zerlegen.js).
-// 0–1 s Figuren fallen aufs Brett (Schlag 1) · 1–2 s Figuren springen weg, Logo schlägt ein (Schlag 2)
-// 2–3 s Krone fällt auf ihren Platz, violetter Blitz (Schlag 3) · 3–4 s Goldglanz, dann Ausblenden.
+// Logo-Intro: etwa 7 Sekunden, drei Schläge. Nutzt das echte Club-Logo, zerlegt in Ebenen (werkzeug/logo-zerlegen.js).
+// 0–1 s Figuren fallen aufs Brett (Schlag 1 bei 1,0 s), stehen kurz · 1,9 s Figuren springen weg, Logo schlägt ein (Schlag 2 bei 2,45 s)
+// 3,5 s Krone fällt auf ihren Platz, violetter Blitz (Schlag 3 bei 4,15 s) · ab 4,7 s Goldglanz, Logo steht ruhig · 6,2–6,9 s Ausblenden.
 (function () {
   const BASIS = 'einspieler/';
-  const T = { schlag1: 600, wegspringen: 1000, schlag2: 1220, krone: 2000, schlag3: 2400, glanz: 2950, aus: 3550, ende: 4000 };
+  const T = { schlag1: 1000, wegspringen: 1900, schlag2: 2450, krone: 3500, schlag3: 4150, glanz: 4700, aus: 6200, ende: 6900 };
   // Ebenen im 1024er Original (aus ebenen.json), von hinten nach vorn
   const EBENEN = [
     { n: 'lorbeer-links', x: 151, y: 250, w: 222, h: 525 },
@@ -153,7 +153,7 @@
 
     // 1) Figuren fallen (alle landen zugleich bei Schlag 1)
     figurenEl.forEach(({ f, d, schatten, breite }, i) => {
-      const fallStart = 60 + i * 40, fall = T.schlag1 - fallStart, nach = 160, ges = fall + nach;
+      const fallStart = 120 + i * 60, fall = T.schlag1 - fallStart, nach = 200, ges = fall + nach;
       ani(d, [
         { transform: 'translateY(-1150px) scale(1,1)', opacity: 1, easing: 'cubic-bezier(.55,.06,.68,.53)' },
         { transform: 'translateY(0) scale(1.05,.94)', opacity: 1, offset: fall / ges, easing: 'cubic-bezier(.3,.7,.4,1)' },
@@ -169,38 +169,38 @@
         { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
         { transform: `translate(${weit * .5}px,-260px) rotate(${richtung * 18}deg)`, opacity: 1, offset: .45 },
         { transform: `translate(${weit}px,140px) rotate(${richtung * 38}deg)`, opacity: 0 }
-      ], T.wegspringen + i * 18, 440, 'cubic-bezier(.3,.6,.5,1)', { fill: 'forwards' });
-      ani(schatten, [{ opacity: 1 }, { opacity: 0 }], T.wegspringen, 200, 'linear', { fill: 'forwards' });
+      ], T.wegspringen + i * 25, 620, 'cubic-bezier(.3,.6,.5,1)', { fill: 'forwards' });
+      ani(schatten, [{ opacity: 1 }, { opacity: 0 }], T.wegspringen, 280, 'linear', { fill: 'forwards' });
     });
     wackeln(T.schlag1, 1.2);
-    ani(brettDunkel, [{ opacity: 0 }, { opacity: .55 }], T.wegspringen, 500, 'ease-out');
+    ani(brettDunkel, [{ opacity: 0 }, { opacity: .55 }], T.wegspringen, 700, 'ease-out');
 
     // 2) Logo: König mit Stein schlägt aus der Mitte ein
     const E = ebenenEl;
-    { const s = T.wegspringen + 40, rein = T.schlag2 - s, ges = rein + 140;
+    { const s = T.wegspringen + 150, rein = T.schlag2 - s, ges = rein + 180;
       ani(E.koenig, [{ transform: 'scale(2.6)', opacity: 0, easing: 'cubic-bezier(.55,.06,.68,.53)' }, { transform: 'scale(.96)', opacity: 1, offset: rein / ges, easing: 'cubic-bezier(.3,.7,.4,1)' }, { transform: 'scale(1)', opacity: 1 }], s, ges); }
-    ani(welle, [{ transform: 'scale(.25)', opacity: .9 }, { transform: 'scale(1.9)', opacity: 0 }], T.schlag2, 650, 'cubic-bezier(.1,.6,.3,1)', { fill: 'forwards' });
+    ani(welle, [{ transform: 'scale(.25)', opacity: .9 }, { transform: 'scale(1.9)', opacity: 0 }], T.schlag2, 850, 'cubic-bezier(.1,.6,.3,1)', { fill: 'forwards' });
     wackeln(T.schlag2, 1.6);
     funken(960, 760, 16, T.schlag2, 1.4);
     // Ring, Lorbeer und Band fahren aus
     ani(E.ring, [{ transform: 'scale(.55) rotate(-25deg)', opacity: 0 }, { transform: 'scale(1.02) rotate(2deg)', opacity: 1, offset: .75 }, { transform: 'scale(1) rotate(0)', opacity: 1 }],
-      T.schlag2 + 40, 420, 'cubic-bezier(.2,.8,.3,1)');
+      T.schlag2 + 60, 620, 'cubic-bezier(.2,.8,.3,1)');
     ani(E['lorbeer-links'], [{ transform: 'translateX(170px) rotate(18deg) scale(.7)', opacity: 0 }, { transform: 'translateX(0) rotate(0) scale(1)', opacity: 1 }],
-      T.schlag2 + 140, 480, 'cubic-bezier(.2,.8,.3,1)');
+      T.schlag2 + 220, 700, 'cubic-bezier(.2,.8,.3,1)');
     ani(E['lorbeer-rechts'], [{ transform: 'translateX(-170px) rotate(-18deg) scale(.7)', opacity: 0 }, { transform: 'translateX(0) rotate(0) scale(1)', opacity: 1 }],
-      T.schlag2 + 140, 480, 'cubic-bezier(.2,.8,.3,1)');
+      T.schlag2 + 220, 700, 'cubic-bezier(.2,.8,.3,1)');
     ani(E.band, [{ transform: 'translateY(30px) scaleX(.15)', opacity: 0 }, { transform: 'translateY(0) scaleX(1.02)', opacity: 1, offset: .8 }, { transform: 'translateY(0) scaleX(1)', opacity: 1 }],
-      T.schlag2 + 260, 460, 'cubic-bezier(.2,.8,.3,1)');
+      T.schlag2 + 420, 640, 'cubic-bezier(.2,.8,.3,1)');
 
     // 3) Krone fällt auf ihren Platz
-    { const rein = T.schlag3 - T.krone, ges = rein + 200;
+    { const rein = T.schlag3 - T.krone, ges = rein + 240;
       ani(E.krone, [
         { transform: 'translateY(-760px)', opacity: 1, easing: 'cubic-bezier(.55,.06,.68,.53)' },
         { transform: 'translateY(0)', opacity: 1, offset: rein / ges, easing: 'cubic-bezier(.2,.6,.4,1)' },
-        { transform: 'translateY(-12px)', opacity: 1, offset: (rein + 80) / ges, easing: 'cubic-bezier(.6,0,.8,.4)' },
+        { transform: 'translateY(-12px)', opacity: 1, offset: (rein + 100) / ges, easing: 'cubic-bezier(.6,0,.8,.4)' },
         { transform: 'translateY(0)', opacity: 1 }
       ], T.krone, ges); }
-    ani(blitz, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1)', opacity: 1, offset: .15 }, { transform: 'scale(1.25)', opacity: 0 }], T.schlag3, 520, 'ease-out');
+    ani(blitz, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1)', opacity: 1, offset: .15 }, { transform: 'scale(1.25)', opacity: 0 }], T.schlag3, 650, 'ease-out');
     ani(blitzVoll, [{ opacity: 0 }, { opacity: .22, offset: .12 }, { opacity: 0 }], T.schlag3, 360, 'ease-out');
     wackeln(T.schlag3, 1);
     funken(960, 190, 10, T.schlag3, .8);
@@ -210,7 +210,7 @@
 
     // 4) Goldglanz über das Logo
     const SCHRAEG = 'skewX(-18deg)';
-    if (glanz) ani(glanz, [{ transform: 'translateX(-200px) ' + SCHRAEG, opacity: 1 }, { transform: 'translateX(1150px) ' + SCHRAEG, opacity: 1 }], T.glanz, 650, 'cubic-bezier(.45,.05,.55,.95)', { fill: 'none' });
+    if (glanz) ani(glanz, [{ transform: 'translateX(-200px) ' + SCHRAEG, opacity: 1 }, { transform: 'translateX(1150px) ' + SCHRAEG, opacity: 1 }], T.glanz, 950, 'cubic-bezier(.45,.05,.55,.95)', { fill: 'none' });
 
     setTimeout(() => {
       if (nr !== laufNr || wurzel.getAnimations().some(a => a.playState === 'paused')) return;
@@ -223,5 +223,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aufbauen); else aufbauen();
   // Zum Prüfen: Standbild bei Millisekunde t (hält alles an)
   function standbild(t) { spielen({ ton: false }); wurzel.getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = t; }); laufNr += 0; }
-  window.Einspieler = { spielen, standbild, T, bereit: () => bereit };
+  const laeuft = () => !!(wurzel && wurzel.classList.contains('laeuft'));
+  window.Einspieler = { spielen, standbild, laeuft, T, bereit: () => bereit };
 })();

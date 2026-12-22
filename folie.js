@@ -97,10 +97,27 @@
   }
 
   let angezeigt = null;
-  function zeichnen() {
+  let umschaltenWartet = false;   // Übergang läuft, neues Bild kommt bei 0,5 s
+  let felderVon = null;           // für welchen Zustand die Felder zuletzt gesetzt wurden
+  function zeichnen(ohneUebergang) {
+    const z = zustand;
+    const modus = wirksamerModus(z);
+    if (umschaltenWartet) return;
+    // Übergang beim Umschalten: nicht beim ersten Bild, nicht während des Logo-Intros, nur wenn im Cockpit an
+    const U = window.Uebergang, E = window.Einspieler;
+    if (!ohneUebergang && angezeigt !== null && modus !== angezeigt && U && !(z && z.uebergang === false) &&
+        !(E && E.laeuft && E.laeuft())) {
+      umschaltenWartet = true;
+      U.spielen(() => { umschaltenWartet = false; anwenden(); });
+      return;
+    }
+    anwenden();
+  }
+  function anwenden() {
     const z = zustand;
     const modus = wirksamerModus(z);
     const d = (z && z.daten) || {};
+    if (felderVon !== z) { felderSetzen(d); felderVon = z; }
     buehne.className = buehne.className.replace(/\bmodus-\S+/g, '').trim() + ' modus-' + modus;
     buehne.classList.toggle('pause-deckend', !d.pauseDurchsichtig);
     const ebene = EBENEN[modus];
@@ -112,7 +129,7 @@
     });
     if (modus === 'intro') {
       document.getElementById('countdown').textContent = countdownText(z.introEnde - V.jetzt());
-      if (!tick) tick = setInterval(zeichnen, 200);
+      if (!tick) tick = setInterval(() => zeichnen(), 200);
     } else if (tick) { clearInterval(tick); tick = null; }
     angezeigt = modus;
   }
@@ -121,13 +138,12 @@
     if (!z || typeof z !== 'object') return;
     const alt = zustand;
     zustand = z;
-    felderSetzen(z.daten || {});
     // Sieger-Animation neu starten, wenn die Sieger neu eingeblendet werden
     if (wirksamerModus(z) === 'sieger' && (!alt || wirksamerModus(alt) !== 'sieger')) {
       const s = document.getElementById('sieger');
       s.classList.remove('an'); void s.offsetWidth;
     }
-    zeichnen();
+    zeichnen(!alt); // erster Zustand nach dem Laden: ohne Übergang
     effektPruefen(z);
   }
 
