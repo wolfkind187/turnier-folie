@@ -1,8 +1,9 @@
-// Übergang (Stinger) beim Umschalten, etwa 1 s, ohne Ton.
-// 0–0,3 s dunkler Vorhang mit Goldkante fährt schräg herein · um 0,5 s ganz bedeckt, Logo dreht sich einmal mit Goldblitz,
-// genau dann schaltet die Folie darunter um (UMSCHALTEN) · 0,5–1 s Vorhang fährt auf der anderen Seite hinaus.
+// Übergang (Stinger) beim Umschalten, 1,5 s, ohne Ton (2026-12-23 von 1 s gestreckt, ✔ Owner).
+// 0–0,45 s dunkler Vorhang mit Goldkante fährt schräg herein · um 0,75 s ganz bedeckt, Logo dreht sich einmal mit Goldblitz,
+// genau dann schaltet die Folie darunter um (UMSCHALTEN) · 0,8–1,5 s Vorhang fährt auf der anderen Seite hinaus.
 (function () {
-  const UMSCHALTEN = 500, DAUER = 1000;
+  const F = 1.5; // Streckung gegenüber der ersten Fassung (1 s)
+  const UMSCHALTEN = 500 * F, DAUER = 1000 * F;
   let wurzel, vorhang, logo, blitz, nr = 0;
 
   function aufbauen() {
@@ -23,7 +24,7 @@
     return el.animate(kf, Object.assign({ duration: dauer, fill: 'both' }, extra || {}));
   }
 
-  // Spielt den Übergang. umschalten() wird bei 0,5 s aufgerufen, wenn alles bedeckt ist.
+  // Spielt den Übergang. umschalten() wird bei 0,75 s aufgerufen, wenn alles bedeckt ist.
   function spielen(umschalten) {
     aufbauen();
     const meinNr = ++nr;
@@ -36,19 +37,19 @@
       { transform: 'translateX(0) ' + S, offset: .55, easing: 'cubic-bezier(.6,0,.8,.3)' },
       { transform: 'translateX(3000px) ' + S }
     ], DAUER);
-    // Eine ganze Drehung, die genau beim Umschalten (0,5 s) mit der Vorderseite endet
+    // Eine ganze Drehung, die genau beim Umschalten (0,75 s) mit der Vorderseite endet
     ani(logo, [
       { transform: 'rotateY(-360deg) scale(.85)', opacity: 0, easing: 'cubic-bezier(.2,.65,.3,1)' },
       { opacity: 1, offset: .1 },
       { transform: 'rotateY(0deg) scale(1)', opacity: 1, offset: .46 },
       { transform: 'rotateY(0deg) scale(1)', opacity: 1, offset: .74, easing: 'ease-in' },
       { transform: 'rotateY(0deg) scale(.94)', opacity: 0 }
-    ], 630, { delay: 220, easing: 'linear' });
+    ], 630 * F, { delay: 220 * F, easing: 'linear' });
     ani(blitz, [
       { transform: 'scale(.4)', opacity: 0 },
       { transform: 'scale(1)', opacity: 1, offset: .35 },
       { transform: 'scale(1.3)', opacity: 0 }
-    ], 380, { delay: 380, easing: 'ease-out' });
+    ], 380 * F, { delay: 380 * F, easing: 'ease-out' });
     setTimeout(() => { if (meinNr === nr && umschalten) umschalten(); }, UMSCHALTEN);
     setTimeout(() => {
       if (meinNr !== nr || wurzel.getAnimations({ subtree: true }).some(a => a.playState === 'paused')) return;

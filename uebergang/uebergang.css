@@ -1,4 +1,4 @@
-/* Übergang (Stinger) beim Umschalten, etwa 1 s. Bewegt nur transform und opacity. */
+/* Übergang (Stinger) beim Umschalten, 1,5 s. Bewegt nur transform und opacity. */
 #uebergang { position: absolute; inset: 0; z-index: 16; display: none; overflow: hidden; pointer-events: none; }
 #uebergang.laeuft { display: block; }
 .ue-vorhang { position: absolute; left: -420px; top: -120px; width: 2760px; height: 1320px; background: #0A110D;
