@@ -74,7 +74,7 @@
     }
     blitzVoll = el('div', 'es-blitz-voll');
     // Töne: drei verschiedene Schläge
-    for (let i = 1; i <= 3; i++) { const a = new Audio(BASIS + 'ton/schlag-' + i + '.mp3'); a.preload = 'auto'; toene.push(a); }
+    for (let i = 1; i <= 2; i++) { const a = new Audio(BASIS + 'ton/schlag-' + i + '.mp3'); a.preload = 'auto'; toene.push(a); }
     Promise.all(Object.values(ebenenEl).map(i => i.decode ? i.decode().catch(() => {}) : null)).then(() => { bereit = true; });
   }
 
@@ -82,23 +82,31 @@
     return e.animate(keyframes, Object.assign({ delay: start, duration: dauer, easing: easing || 'linear', fill: 'both' }, extra || {}));
   }
 
+  // Schlag 1: schlag-1 · Schlag 2: schlag-2 · Schlag 3 (Finale): beide übereinander, tiefer gestimmt
+  const TONPLAN = [
+    [{ datei: 0, tempo: 1.0, laut: 0.85 }],
+    [{ datei: 1, tempo: 1.0, laut: 0.95 }],
+    [{ datei: 0, tempo: 0.86, laut: 0.8 }, { datei: 1, tempo: 0.86, laut: 0.8 }]
+  ];
   function ton(nr, mitTon) {
     if (!mitTon) return;
-    const a = toene[nr].cloneNode();
-    a.preservesPitch = false; a.mozPreservesPitch = false; a.webkitPreservesPitch = false;
-    a.playbackRate = [1.0, 0.93, 1.07][nr];
-    const laut = [0.85, 1.0, 0.9][nr];
-    a.volume = laut;
-    a.play().catch(() => {});
-    // Jeder Ton ist 3 s lang: nach gut 1 s sanft ausklingen, damit sich die Schläge nicht stauen
-    setTimeout(() => {
-      const start = performance.now();
-      const leiser = setInterval(() => {
-        const p = (performance.now() - start) / 700;
-        if (p >= 1) { clearInterval(leiser); a.pause(); return; }
-        a.volume = laut * (1 - p);
-      }, 40);
-    }, 1000);
+    TONPLAN[nr].forEach(t => {
+      const a = toene[t.datei].cloneNode();
+      a.preservesPitch = false; a.mozPreservesPitch = false; a.webkitPreservesPitch = false;
+      a.playbackRate = t.tempo; // kleiner als 1 = tiefer
+      a.volume = t.laut;
+      a.play().catch(() => {});
+      // Jeder Ton ist 3 s lang: nach gut 1 s sanft ausklingen (das Finale etwas länger), damit sich die Schläge nicht stauen
+      const halten = nr === 2 ? 1300 : 1000, aus = nr === 2 ? 1000 : 700;
+      setTimeout(() => {
+        const start = performance.now();
+        const leiser = setInterval(() => {
+          const p = (performance.now() - start) / aus;
+          if (p >= 1) { clearInterval(leiser); a.pause(); return; }
+          a.volume = t.laut * (1 - p);
+        }, 40);
+      }, halten);
+    });
   }
 
   function funken(x, y, anzahl, start, staerke) {
