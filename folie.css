@@ -46,6 +46,17 @@ body { width: 100vw; height: 100vh; font-family: Inter, system-ui, sans-serif; c
 .wappen .rr { font-family: Cinzel, serif; font-weight: 700; color: var(--gold); border: 3px solid var(--gold); border-radius: 8px; padding: 2px 16px 0; font-size: 34px; line-height: 1.25; }
 .wappen img { width: 100%; height: auto; display: block; }
 .wappen.gross { width: 170px; }
+/* Mit Club-Logo (quadratisch, mit Band und Namen): größer, damit es lesbar bleibt */
+.logo-an .intro-inhalt .wappen.gross { width: 340px; margin-top: -20px; }
+.logo-an .intro-inhalt .intro-titel { margin-top: 6px; font-size: 104px; }
+.logo-an .intro-inhalt .intro-los { margin-top: 26px; }
+.logo-an .tafel.links .wappen { width: 270px; }
+.logo-an .tafel.links { gap: 6px; padding-top: 18px; }
+.logo-an .tafel.links .tafel-name { font-size: 30px; }
+.logo-an .mitte-pause .wappen { width: 300px; }
+.logo-an .sieger-kopf { top: 18px; gap: 0; }
+.logo-an .sieger-kopf .wappen { width: 200px; }
+.wappen img { filter: drop-shadow(0 6px 18px #000a); }
 .wappen.gross .rr { font-size: 46px; border-width: 4px; }
 
 .mitte-pause { position: absolute; left: 576px; top: 128px; width: 768px; height: 864px; border-radius: 14px; background: radial-gradient(ellipse at 50% 80%, #2a1c55 0%, #0E1A13 65%); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }

@@ -53,7 +53,10 @@
   const logoDatei = (window.TURNIER_CONFIG || {}).logo;
   if (logoDatei) {
     const logo = new Image();
-    logo.onload = () => document.querySelectorAll('.wappen').forEach(w => { w.innerHTML = ''; w.appendChild(logo.cloneNode()); });
+    logo.onload = () => {
+      document.querySelectorAll('.wappen').forEach(w => { w.innerHTML = ''; const i = logo.cloneNode(); i.alt = ''; w.appendChild(i); });
+      buehne.classList.add('logo-an');
+    };
     logo.src = logoDatei;
   }
 

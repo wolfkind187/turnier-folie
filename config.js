@@ -8,5 +8,5 @@ window.TURNIER_CONFIG = {
   // Fester Link der Folie (für den Streamer). Wird nach dem Veröffentlichen eingetragen.
   folienLink: 'https://wolfkind187.github.io/turnier-folie/',
   // Club-Logo (nur mit Einverständnis des Clubs), z. B. 'bilder/logo.png'. Leer = gezeichnete Krone.
-  logo: ''
+  logo: 'bilder/logo.png'
 };
