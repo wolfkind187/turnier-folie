@@ -39,6 +39,9 @@
   uhrStellen();
   setInterval(uhrStellen, 5 * 60 * 1000);
 
+  // Ably verlangt bei diesem Tarif eine Kennung je Gerät. Feste Kennungen: alle Folien zählen als ein Nutzer, das Cockpit als einer.
+  const kennung = s => (s && s === E.sende) ? 'cockpit' : 'folie';
+
   function lesen(nachricht) {
     let d = nachricht && nachricht.data;
     if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return null; } }
@@ -48,7 +51,7 @@
   // Zuhören. onZustand(zustand, nachricht) bei jeder Nachricht, onStatus('verbunden'|'getrennt'|'fehler', text).
   function zuhoeren(schluessel, onZustand, onStatus) {
     let quelle = null, wachhund = null, letzteNachricht = Date.now(), zu = false;
-    const url = E.realtime + '/sse?v=1.2&key=' + encodeURIComponent(schluessel) +
+    const url = E.realtime + '/sse?v=1.2&key=' + encodeURIComponent(schluessel) + '&clientId=' + kennung(schluessel) +
       '&channels=' + encodeURIComponent('[?rewind=1]' + E.kanal);
     function auf() {
       if (quelle) quelle.close();
@@ -81,7 +84,7 @@
   function basic(s) { return 'Basic ' + btoa(s); }
 
   async function senden(zustand) {
-    const r = await fetch(E.rest + '/channels/' + encodeURIComponent(E.kanal) + '/messages', {
+    const r = await fetch(E.rest + '/channels/' + encodeURIComponent(E.kanal) + '/messages?clientId=cockpit', {
       method: 'POST',
       headers: { Authorization: basic(E.sende), 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: 'zustand', data: JSON.stringify(zustand) })
@@ -94,7 +97,7 @@
 
   // Wie viele Folien hören gerade zu? Zuhörer ohne Sende-Recht = Folien.
   async function folienZaehlen() {
-    const r = await fetch(E.rest + '/channels/' + encodeURIComponent(E.kanal), {
+    const r = await fetch(E.rest + '/channels/' + encodeURIComponent(E.kanal) + '?clientId=cockpit', {
       headers: { Authorization: basic(E.sende) }, cache: 'no-store'
     });
     if (!r.ok) throw new Error('Status ' + r.status);

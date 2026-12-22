@@ -38,8 +38,9 @@ svg text { font-family: Inter, sans-serif; }
 <p class="lead">Für OBS Studio. Dauer etwa 15 Minuten, nur einmal nötig. Du behältst die volle Kontrolle: Die Folie zeigt nur Grafiken über deinem Bild. Sie wechselt keine Szenen und ändert nichts in deinem OBS.</p>
 
 <div class="kasten">
-<b>Du brauchst:</b> OBS Studio (Version 30 oder neuer), die Discord-App auf dem Stream-PC (für den Stimm-Pegel), deinen Browser mit chess.com und diesen Link zur Folie:
-<div class="linkzeile" style="margin-top:8px"><input id="link" readonly><button onclick="kopieren('link')">Kopieren</button></div>
+<b>Du brauchst:</b> OBS Studio (Version 30 oder neuer), die Discord-App auf dem Stream-PC (für den Stimm-Pegel), deinen Browser mit chess.com und den Link zur Folie. Den schickt dir der Co-Moderator. Er beginnt so:
+<div class="linkzeile" style="margin-top:8px"><input id="link" readonly></div>
+<p class="klein">Den Link nur in OBS einfügen und nicht öffentlich teilen. Er kann nur anzeigen, nichts auslösen.</p>
 </div>
 
 <h2>So sieht es am Ende aus</h2>
@@ -109,7 +110,7 @@ svg text { font-family: Inter, sans-serif; }
 <h2>5. Die Folie (ganz oben in der Liste)</h2>
 <ol>
 <li><b>+</b> → <b>Browser</b>, Name: <span class="wert">Turnier-Folie</span>.</li>
-<li><b>URL:</b> der Link von oben. <b>Breite</b> <span class="wert">1920</span>, <b>Höhe</b> <span class="wert">1080</span>.</li>
+<li><b>URL:</b> der Link vom Co-Moderator (mit <span class="wert">?k=</span>). <b>Breite</b> <span class="wert">1920</span>, <b>Höhe</b> <span class="wert">1080</span>.</li>
 <li>„Quelle herunterfahren, wenn nicht sichtbar“: <b>aus</b>. Das vorhandene Benutzerdefinierte CSS so lassen.</li>
 <li>Position <span class="wert">0</span> und <span class="wert">0</span> (füllt die ganze Leinwand).</li>
 <li><b>Ton für das Logo-Intro:</b> In den Eigenschaften der <span class="wert">Turnier-Folie</span> den Haken bei <b>„Audio über OBS steuern“</b> setzen und mit <b>OK</b> bestätigen. Jetzt steht die Folie unten im <b>Audio-Mixer</b> als eigener Regler.</li>
@@ -145,7 +146,7 @@ svg text { font-family: Inter, sans-serif; }
 </div>
 <script>
 const link = (window.TURNIER_CONFIG || {}).folienLink || new URL('./', location.href).href;
-document.getElementById('link').value = link;
+document.getElementById('link').value = link + '?k=…';
 fetch('discord-pegel.css').then(r => r.text()).then(t => (document.getElementById('css').value = t))
   .catch(() => (document.getElementById('css').value = 'Bitte die Datei discord-pegel.css neben dieser Seite öffnen und ihren Inhalt nehmen.'));
 function kopieren(id) { const el = document.getElementById(id); el.select(); try { navigator.clipboard.writeText(el.value); } catch (e) { document.execCommand('copy'); } }
