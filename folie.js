@@ -64,7 +64,9 @@
   let zustand = null;
   let tick = null;
   const gesehen = new Set();
-  const EBENEN = { intro: 'intro', turnier: 'rahmen', pause: 'rahmen', sieger: 'sieger', aus: null };
+  const EBENEN = { intro: 'intro', turnier: 'rahmen', pause: 'rahmen', sieger: 'sieger', abschied: 'abschied', aus: null };
+  // Standardtexte, falls ein älteres Cockpit die Felder noch nicht schickt
+  const STANDARD = { abschiedTitel: 'Danke, dass ihr dabei wart', abschiedZeile: "Bis zum nächsten Royal Rocky's Chess Cup" };
 
   function wirksamerModus(z) {
     if (!z) return 'aus';
@@ -76,7 +78,7 @@
 
   function felderSetzen(d) {
     document.querySelectorAll('[data-feld]').forEach(el => {
-      const wert = (d[el.dataset.feld] || '').toString().trim();
+      const wert = (d[el.dataset.feld] || STANDARD[el.dataset.feld] || '').toString().trim();
       el.textContent = wert;
       const hülle = el.closest('.preis') || (el.classList.contains('kopf-unter') ? el : null);
       if (hülle) hülle.dataset.leer = wert ? '0' : '1';
@@ -121,7 +123,7 @@
     buehne.className = buehne.className.replace(/\bmodus-\S+/g, '').trim() + ' modus-' + modus;
     buehne.classList.toggle('pause-deckend', !d.pauseDurchsichtig);
     const ebene = EBENEN[modus];
-    ['intro', 'rahmen', 'sieger'].forEach(id => {
+    ['intro', 'rahmen', 'sieger', 'abschied'].forEach(id => {
       const el = document.getElementById(id);
       const an = id === ebene;
       if (an && !el.classList.contains('an') && id === 'sieger') { void el.offsetWidth; }
