@@ -137,9 +137,10 @@
     if (!e || !e.id || gesehen.has(e.id)) return;
     gesehen.add(e.id);
     if (Math.abs(V.jetzt() - (e.um || 0)) > 6000) return; // alter Effekt (z. B. nach Neuladen): nicht wiederholen
-    effektAbspielen(e.art, !!z.ton);
+    effektAbspielen(e.art, 'ton' in e ? !!e.ton : !!z.ton);
   }
   function effektAbspielen(id, tonAn) {
+    if (id === 'einspieler') { if (window.Einspieler) window.Einspieler.spielen({ ton: tonAn && !VORSCHAU }); return; }
     const def = (window.EFFEKTE || []).find(x => x.id === id);
     if (!def) return;
     const ebene = document.getElementById('effekte');

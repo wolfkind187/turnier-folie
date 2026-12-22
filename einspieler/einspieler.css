@@ -1,0 +1,35 @@
+/* Logo-Intro (Einspieler, 4 s). Bewegt nur transform und opacity, damit es im OBS-Browser flüssig läuft. */
+#einspieler { position: absolute; inset: 0; z-index: 15; display: none; overflow: hidden; pointer-events: none; }
+#einspieler.laeuft { display: block; }
+.es-inhalt { position: absolute; inset: 0; will-change: transform; }
+.es-grund { position: absolute; inset: 0; background:
+  radial-gradient(ellipse 60% 45% at 50% 46%, #1b2d22 0%, #0A110D00 70%),
+  radial-gradient(ellipse 80% 40% at 50% 100%, #2a1c55aa 0%, #0A110D00 70%),
+  #0A110D; }
+
+/* Dunkles Schachbrett in Schräglage */
+.es-brett-huelle { position: absolute; left: 0; right: 0; top: 520px; height: 560px; perspective: 900px; perspective-origin: 50% 0%; }
+.es-brett { position: absolute; left: 50%; top: 40px; width: 1600px; height: 1600px; margin-left: -800px; transform-origin: 50% 0%; transform: rotateX(68deg);
+  background: repeating-conic-gradient(#183626 0 25%, #0B1510 0 50%) 0 0 / 200px 200px;
+  box-shadow: inset 0 0 0 4px #2E9E5266;
+  -webkit-mask-image: radial-gradient(ellipse 50% 42% at 50% 22%, #000 55%, transparent 100%);
+          mask-image: radial-gradient(ellipse 50% 42% at 50% 22%, #000 55%, transparent 100%); }
+.es-abdunkeln { position: absolute; inset: 0; background: #0A110D; opacity: 0; }
+
+/* Figuren */
+.es-figur { position: absolute; transform-origin: 50% 100%; will-change: transform, opacity; }
+.es-figur img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 14px #000c); }
+.es-schatten { position: absolute; height: 26px; border-radius: 50%; background: radial-gradient(ellipse, #000d 0%, #0000 70%); transform-origin: 50% 50%; will-change: transform, opacity; }
+.es-staub { position: absolute; opacity: 0; width: 220px; height: 90px; border-radius: 50%; background: radial-gradient(ellipse, #cdbf9a66 0%, #8a7d5e33 40%, #0000 70%); will-change: transform, opacity; }
+.es-funke { position: absolute; opacity: 0; width: 6px; height: 6px; border-radius: 50%; background: #ffe7a3; box-shadow: 0 0 8px 2px #C9A24Ecc; will-change: transform, opacity; }
+
+/* Logo aus echten Ebenen (Koordinaten im 1024er Original) */
+.es-logo { position: absolute; left: 448px; top: 28px; width: 1024px; height: 1024px; transform: scale(.88); transform-origin: 50% 50%; }
+.es-ebene { position: absolute; display: block; opacity: 0; will-change: transform, opacity; }
+.es-welle { position: absolute; left: 50%; top: 50%; width: 600px; height: 600px; margin: -300px 0 0 -300px; border-radius: 50%; border: 6px solid #C9A24E; opacity: 0; will-change: transform, opacity; }
+.es-blitz { position: absolute; left: 50%; top: 170px; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%;
+  background: radial-gradient(circle, #E4D8FFee 0%, #B9A0F5aa 12%, #6B45C955 34%, #6B45C900 62%); opacity: 0; will-change: transform, opacity; }
+.es-blitz-voll { position: absolute; inset: 0; background: #6B45C9; opacity: 0; mix-blend-mode: screen; will-change: opacity; }
+.es-glanz-huelle { position: absolute; left: 0; top: 0; width: 1024px; height: 1024px; }
+.es-glanz { position: absolute; left: 0; top: -80px; width: 230px; height: 1184px; opacity: 0; will-change: transform, opacity;
+  background: linear-gradient(90deg, #ffe9b000 0%, #ffe3a466 30%, #fff6dccc 50%, #ffe3a466 70%, #ffe9b000 100%); }
