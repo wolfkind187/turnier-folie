@@ -25,8 +25,8 @@
     ['sammlungWaehlen', "Szenensammlung → Royal Rocky's Chess Cup", 'Ganz unten in der Liste.'],
     ['kamera', 'Doppelklick „Kamera“ → Gerät → OK', 'Deine Kamera auswählen.'],
     ['brett', 'Doppelklick „chess.com“ → Fenster → OK', 'Vorher chess.com im Browser öffnen.'],
-    ['discordErlauben', 'Discord-Kreis freischalten', 'streamkit.discord.com/overlay öffnen', '→ Install for OBS → in Discord „Autorisieren“'],
-    ['fertig', 'Wolfkind „Fertig“ schreiben', 'Er testet. Du musst nichts tun.']
+    ['discordErlauben', 'Discord erlauben', 'streamkit.discord.com/overlay öffnen', '→ Install for OBS → in Discord „Autorisieren“'],
+    ['discordUrl', 'Nur falls „Discord-Adresse fehlt“:', 'Voice Widget → Moderatoren-Channel → Copy,', 'Doppelklick „Discord Pegel“ → URL einfügen → OK']
   ];
   let s = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
 <rect width="1080" height="1920" fill="#0A110D"/>
@@ -48,7 +48,7 @@ ${T(540, 226, 'Screenshot an Wolfkind. Nichts selbst reparieren.', 32, '#ffffff'
   s += `${T(40, yF + 34, 'Vor jedem Stream:', 30, '#C9A24E', true)}` +
     T(60, yF + 76, '☐ Discord-Sprachkanal offen    ☐ chess.com offen', 27, '#ECE4CC') +
     T(60, yF + 114, "☐ Szene „Royal Rocky's Chess Cup“ gewählt", 27, '#ECE4CC') +
-    T(40, yF + 166, 'Im Notfall: bei „Turnier-Folie“ aufs Auge klicken.', 28, '#ffb3b3', true) + '</svg>';
+    T(40, yF + 158, 'Fertig? Wolfkind „Fertig“ schreiben. Er testet.', 27, '#7CEB9A', true) + T(40, yF + 200, 'Im Notfall: bei „Turnier-Folie“ aufs Auge klicken.', 27, '#ffb3b3', true) + '</svg>';
   document.getElementById('bild').innerHTML = s;
   window.kurzanleitungSvg = s;
 })();

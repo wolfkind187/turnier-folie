@@ -130,7 +130,15 @@ ${txt(400, 100, 'StreamKit Overlay', { g: 20, b: true, m: true })}${txt(400, 130
 <rect x="300" y="208" width="200" height="38" rx="6" fill="#5865f2"/>${txt(400, 233, 'Autorisieren', { g: 16, m: true, b: true })}
 ${kreis(300, 208, 200, 38)}</svg>`;
     },
-    // 8) Fertig: so sieht es aus
+    // 8) StreamKit-Adresse in „Discord Pegel“ einfügen
+    discordUrl() {
+      const d = dialog(130, 80, 540, 220, "Eigenschaften für 'Discord Pegel'",
+        txt(152, 150, 'URL', { g: 14, f: '#9aa3ad' }) +
+        `<rect x="200" y="132" width="440" height="28" rx="4" fill="#1f2228" stroke="#5a606b"/>` + txt(210, 151, 'https://streamkit.discord.com/overlay/voice/…', { g: 13 }) +
+        knopf(450, 256, 90, 'OK', true) + knopf(550, 256, 100, 'Abbrechen'));
+      return obs({ quellen: true, markiert: 1, dialog: d, kreise: [[204, 384, 208, 22], [200, 132, 440, 28], [450, 256, 90, 28]] });
+    },
+    // 9) Fertig: so sieht es aus
     fertig() { return obs({ quellen: true, vorschau: 'folie' }); },
     // Notfall: Auge aus
     notfall() { return obs({ quellen: true, vorschau: 'leer', augeAus: 0, kreise: [[208, 360, 22, 18]] }); }
