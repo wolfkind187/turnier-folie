@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kurzanleitung (Bild 1080 × 1920)</title>
+<meta name="robots" content="noindex">
+<style>body { margin: 0; background: #000; } #bild { width: 1080px; height: 1920px; display: block; }</style>
+</head>
+<body>
+<!-- Baut die Kurzfassung der Einrichtung als ein Bild (hochkant). kurzanleitung.png ist daraus gespeichert. -->
+<div id="bild"></div>
+<script src="anleitung-skizzen.js"></script>
+<script>
+(function () {
+  const S = window.Skizzen;
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const FONT = "font-family='Segoe UI, Arial, sans-serif'";
+  const T = (x, y, s, g, f, b, anker) => `<text x="${x}" y="${y}" ${FONT} font-size="${g}" fill="${f}"${b ? ' font-weight="700"' : ''}${anker ? ` text-anchor="${anker}"` : ''}>${esc(s)}</text>`;
+  const innen = svg => svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  const vb = svg => (svg.match(/viewBox="([^"]+)"/) || [])[1];
+  const SCHRITTE = [
+    ['discordDatei', 'Datei speichern', 'In Discord auf den Pfeil bei der Datei klicken.'],
+    ['importieren', 'OBS: Szenensammlung → Importieren', 'Oben im Menü.'],
+    ['importFenster', 'Auf „…“, Datei wählen, Importieren', 'Datei liegt in „Downloads“.'],
+    ['sammlungWaehlen', "Szenensammlung → Royal Rocky's Chess Cup", 'Ganz unten in der Liste.'],
+    ['kamera', 'Doppelklick „Kamera“ → Gerät → OK', 'Deine Kamera auswählen.'],
+    ['brett', 'Doppelklick „chess.com“ → Fenster → OK', 'Vorher chess.com im Browser öffnen.'],
+    ['discordErlauben', 'Discord-Kreis freischalten', 'streamkit.discord.com/overlay öffnen', '→ Install for OBS → in Discord „Autorisieren“'],
+    ['fertig', 'Wolfkind „Fertig“ schreiben', 'Er testet. Du musst nichts tun.']
+  ];
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<rect width="1080" height="1920" fill="#0A110D"/>
+<text x="540" y="78" font-family="Georgia, serif" font-size="54" fill="#C9A24E" font-weight="700" text-anchor="middle">Turnier-Folie einrichten</text>
+${T(540, 120, 'Einmal, etwa 5 Minuten', 28, '#9DB3A4', false, 'middle')}
+<rect x="40" y="146" width="1000" height="96" rx="16" fill="#3a1414" stroke="#ff3b3b" stroke-width="4"/>
+${T(540, 186, 'Wenn irgendwas nicht klappt:', 32, '#ffffff', true, 'middle')}
+${T(540, 226, 'Screenshot an Wolfkind. Nichts selbst reparieren.', 32, '#ffffff', true, 'middle')}`;
+  const Y0 = 262, H = 176;
+  SCHRITTE.forEach(([sk, titel, unter, unter2], i) => {
+    const y = Y0 + i * H, svg = S[sk](), [, , vw, vh] = vb(svg).split(' ').map(Number);
+    const bw = 250, bh = Math.round(bw * vh / vw);
+    s += `<rect x="40" y="${y}" width="1000" height="${H - 12}" rx="14" fill="#132A1D" stroke="#234a33"/>` +
+      `<circle cx="86" cy="${y + 50}" r="30" fill="#C9A24E"/>${T(86, y + 61, i + 1, 32, '#1b1405', true, 'middle')}` +
+      `<svg x="134" y="${y + 10 + (H - 32 - bh) / 2}" width="${bw}" height="${bh}" viewBox="${vb(svg)}">${innen(svg)}</svg>` +
+      T(408, y + 64, titel, titel.length > 34 ? 26 : 30, '#ECE4CC', true) + T(408, y + 108, unter, 24, '#9DB3A4') + (unter2 ? T(408, y + 142, unter2, 24, '#9DB3A4') : '');
+  });
+  const yF = Y0 + 8 * H + 6;
+  s += `${T(40, yF + 34, 'Vor jedem Stream:', 30, '#C9A24E', true)}` +
+    T(60, yF + 76, '☐ Discord-Sprachkanal offen    ☐ chess.com offen', 27, '#ECE4CC') +
+    T(60, yF + 114, "☐ Szene „Royal Rocky's Chess Cup“ gewählt", 27, '#ECE4CC') +
+    T(40, yF + 166, 'Im Notfall: bei „Turnier-Folie“ aufs Auge klicken.', 28, '#ffb3b3', true) + '</svg>';
+  document.getElementById('bild').innerHTML = s;
+  window.kurzanleitungSvg = s;
+})();
+</script>
+</body>
+</html>

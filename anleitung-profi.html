@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnier-Folie einrichten (OBS)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="schriften/schriften.css">
+<script src="config.js"></script>
+<style>
+:root { --nacht:#0A110D; --tief:#132A1D; --lee:#2E9E52; --kraft:#7CEB9A; --violett:#6B45C9; --flieder:#B9A0F5; --gold:#C9A24E; --perg:#ECE4CC; --mut:#9DB3A4; --linie:#234a33; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--nacht); color: var(--perg); font: 17px/1.6 Inter, system-ui, sans-serif; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 36px 22px 70px; }
+h1, h2 { font-family: Cinzel, Georgia, serif; color: var(--gold); line-height: 1.15; }
+h1 { font-size: 38px; margin: 0 0 8px; }
+h2 { font-size: 24px; margin: 38px 0 10px; }
+.lead { color: var(--mut); margin: 0 0 18px; }
+.kasten { background: var(--tief); border: 1px solid var(--linie); border-radius: 12px; padding: 14px 18px; margin: 14px 0; }
+.kasten.gut { border-color: var(--lee); }
+.kasten.gut b:first-child { color: var(--kraft); }
+ol { padding-left: 24px; } li { margin: 8px 0; }
+code, .wert { background: #ffffff14; border-radius: 5px; padding: 1px 7px; font-size: 15px; white-space: nowrap; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; }
+td, th { border-bottom: 1px solid var(--linie); padding: 8px 6px; text-align: left; vertical-align: top; }
+th { color: var(--flieder); font-weight: 600; }
+textarea { width: 100%; height: 160px; background: #0B1610; color: var(--perg); border: 1px solid var(--linie); border-radius: 8px; font: 13px/1.4 Consolas, monospace; padding: 10px; }
+button { font: inherit; font-weight: 700; color: var(--perg); background: #1C3A28; border: 2px solid #2f6a46; border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+.linkzeile { display: flex; gap: 8px; }
+.linkzeile input { flex: 1; font: 15px Inter, sans-serif; background: #0B1610; color: var(--perg); border: 1px solid var(--linie); border-radius: 8px; padding: 8px 10px; }
+svg text { font-family: Inter, sans-serif; }
+.klein { font-size: 15px; color: var(--mut); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Turnier-Folie einrichten (für Profis)</h1>
+<p class="klein">Die einfache Fassung mit fertiger OBS-Datei: <a href="anleitung.html" style="color:#B9A0F5">Einrichtung in 5 Minuten</a>. Hier steht dasselbe zum Selbsteinstellen.</p>
+<p class="lead">Für OBS Studio. Dauer etwa 15 Minuten, nur einmal nötig. Du behältst die volle Kontrolle: Die Folie zeigt nur Grafiken über deinem Bild. Sie wechselt keine Szenen und ändert nichts in deinem OBS.</p>
+
+<div class="kasten">
+<b>Du brauchst:</b> OBS Studio (Version 30 oder neuer), die Discord-App auf dem Stream-PC (für den Stimm-Pegel), deinen Browser mit chess.com und den Link zur Folie. Den schickt dir der Co-Moderator. Er beginnt so:
+<div class="linkzeile" style="margin-top:8px"><input id="link" readonly></div>
+<p class="klein">Den Link nur in OBS einfügen und nicht öffentlich teilen. Er kann nur anzeigen, nichts auslösen.</p>
+</div>
+
+<h2>So sieht es am Ende aus</h2>
+<svg viewBox="0 0 1920 1080" style="width:100%;height:auto;border-radius:10px;border:1px solid #234a33" aria-label="Aufteilung der Folie">
+  <rect width="1920" height="1080" fill="#0E1A13"/>
+  <text x="40" y="70" font-size="46" fill="#C9A24E" font-family="Cinzel">Turniername · Runde</text>
+  <rect x="40" y="128" width="516" height="330" rx="14" fill="#2b3a33" stroke="#B9A0F5" stroke-width="3"/>
+  <text x="298" y="285" font-size="34" fill="#fff" text-anchor="middle">Deine Kamera</text>
+  <text x="298" y="330" font-size="26" fill="#9DB3A4" text-anchor="middle">x 40 · y 128 · 516 × 330</text>
+  <rect x="576" y="128" width="768" height="864" rx="14" fill="#2b3a33" stroke="#2E9E52" stroke-width="4"/>
+  <text x="960" y="540" font-size="38" fill="#fff" text-anchor="middle">chess.com</text>
+  <text x="960" y="590" font-size="30" fill="#fff" text-anchor="middle">Brett mit Namen und Uhren</text>
+  <text x="960" y="640" font-size="26" fill="#9DB3A4" text-anchor="middle">x 576 · y 128 · 768 × 864</text>
+  <rect x="1364" y="128" width="516" height="330" rx="14" fill="#2b3a33" stroke="#B9A0F5" stroke-width="3"/>
+  <text x="1622" y="285" font-size="34" fill="#fff" text-anchor="middle">Discord-Pegel</text>
+  <text x="1622" y="330" font-size="26" fill="#9DB3A4" text-anchor="middle">x 1364 · y 128 · 516 × 330</text>
+  <rect x="40" y="526" width="516" height="466" rx="16" fill="#132A1D"/>
+  <rect x="1364" y="526" width="516" height="466" rx="16" fill="#132A1D"/>
+  <text x="40" y="1050" font-size="24" fill="#9DB3A4">Fuß: Preis · Turnier-Technik</text>
+</svg>
+<p class="klein">Die grauen Felder sind in der Folie durchsichtig. Dort scheinen deine Quellen durch, die unter der Folie liegen.</p>
+
+<h2>1. Szene anlegen</h2>
+<ol>
+<li>In OBS unten bei <b>Szenen</b> auf <b>+</b> klicken, Name: <span class="wert">Turnier</span>.</li>
+<li>Die Leinwand muss 1920 × 1080 sein: <b>Datei → Einstellungen → Video → Basis-Auflösung (Leinwand)</b> <span class="wert">1920x1080</span>.</li>
+</ol>
+
+<h2>2. chess.com einfangen (ganz unten in der Liste)</h2>
+<ol>
+<li>Im Browser chess.com öffnen und die Partie anschauen, die du zeigen willst.</li>
+<li>In OBS bei <b>Quellen</b> auf <b>+</b> → <b>Fensteraufnahme</b>, Name: <span class="wert">chess.com</span>.</li>
+<li><b>Fenster:</b> dein Browser. <b>Erfassungsmethode:</b> „Windows 10 (1903 und höher)“. <b>Mauszeiger aufnehmen:</b> aus.</li>
+<li><b>Fensterübereinstimmungspriorität:</b> „Titel abgleichen, sonst Fenster derselben ausführbaren Datei finden“. <br><span class="klein">Wichtig: Der Fenstertitel ändert sich bei jeder chess.com-Seite. Ohne diese Einstellung verliert OBS das Fenster bei jedem Seitenwechsel.</span></li>
+<li>Zuschneiden: Rechtsklick auf die Quelle → <b>Filter</b> → <b>+</b> → <b>Zuschneiden/Polstern</b>. Links, rechts, oben, unten so viel abschneiden, dass nur das Brett mit beiden Namen und Uhren übrig bleibt.</li>
+<li>Platzieren: Rechtsklick auf die Quelle → <b>Transformieren → Transformation bearbeiten</b>:
+  <table>
+  <tr><th>Feld</th><th>Wert</th></tr>
+  <tr><td>Position</td><td><span class="wert">576</span> und <span class="wert">128</span></td></tr>
+  <tr><td>Begrenzungsrahmentyp</td><td>„Auf äußere Grenzen skalieren“</td></tr>
+  <tr><td>Ausrichtung im Begrenzungsrahmen</td><td>„Mitte“</td></tr>
+  <tr><td>Größe des Begrenzungsrahmens</td><td><span class="wert">768</span> und <span class="wert">864</span></td></tr>
+  <tr><td>Auf Begrenzungsrahmen zuschneiden</td><td>Haken setzen</td></tr>
+  </table>
+</li>
+</ol>
+
+<h2>3. Deine Kamera</h2>
+<ol>
+<li>Deine Kamera-Quelle in diese Szene holen (<b>+</b> → <b>Videoaufnahmegerät</b> oder die vorhandene als Verweis hinzufügen).</li>
+<li><b>Transformation bearbeiten:</b> Position <span class="wert">40</span> und <span class="wert">128</span>, Begrenzungsrahmentyp „Auf äußere Grenzen skalieren“, Ausrichtung „Mitte“, Größe <span class="wert">516</span> und <span class="wert">330</span>, „Auf Begrenzungsrahmen zuschneiden“ anhaken.</li>
+</ol>
+
+<h2>4. Discord-Pegel des Co-Moderators</h2>
+<ol>
+<li>Die Discord-App muss auf diesem PC laufen, und du bist im Sprachkanal.</li>
+<li>Im Browser <b>streamkit.discord.com/overlay</b> öffnen → <b>Install for OBS</b> → mit Discord verbinden und erlauben.</li>
+<li>Reiter <b>Voice Widget</b>: deinen Server und den Sprachkanal wählen. Rechts oben die fertige Adresse (URL) kopieren.</li>
+<li>In OBS: <b>+</b> → <b>Browser</b>, Name: <span class="wert">Discord Pegel</span>. URL einfügen. Breite <span class="wert">516</span>, Höhe <span class="wert">330</span>.</li>
+<li>Ins Feld <b>Benutzerdefiniertes CSS</b> alles dort löschen und diesen Text einfügen:
+<textarea id="css" readonly>wird geladen …</textarea>
+<button onclick="kopieren('css')">CSS kopieren</button></li>
+<li><b>Transformation bearbeiten:</b> Position <span class="wert">1364</span> und <span class="wert">128</span>.</li>
+</ol>
+<p class="klein">Später kann hier statt des Pegels die Kamera des Co-Moderators liegen (zum Beispiel über einen VDO.Ninja-Link als Browserquelle, gleiche Größe und Position). Ton läuft weiter nur über Discord.</p>
+
+<h2>5. Die Folie (ganz oben in der Liste)</h2>
+<ol>
+<li><b>+</b> → <b>Browser</b>, Name: <span class="wert">Turnier-Folie</span>.</li>
+<li><b>URL:</b> der Link vom Co-Moderator (mit <span class="wert">?k=</span>). <b>Breite</b> <span class="wert">1920</span>, <b>Höhe</b> <span class="wert">1080</span>.</li>
+<li>„Quelle herunterfahren, wenn nicht sichtbar“: <b>aus</b>. Das vorhandene Benutzerdefinierte CSS so lassen.</li>
+<li>Position <span class="wert">0</span> und <span class="wert">0</span> (füllt die ganze Leinwand).</li>
+<li><b>Ton für das Logo-Intro:</b> In den Eigenschaften der <span class="wert">Turnier-Folie</span> den Haken bei <b>„Audio über OBS steuern“</b> setzen und mit <b>OK</b> bestätigen. Jetzt steht die Folie unten im <b>Audio-Mixer</b> als eigener Regler.</li>
+<li><b>Lautstärke:</b> Der Co-Moderator spielt das Logo-Intro einmal zur Probe ab. Den Regler <span class="wert">Turnier-Folie</span> im Audio-Mixer so stellen, dass der Ausschlag im gelben Bereich bleibt (etwa <span class="wert">-10 dB</span>), nicht im roten. Willst du es selbst hören, beim Regler auf das Zahnrad → <b>Erweiterte Audioeigenschaften</b> → Audioüberwachung <b>„Überwachen und ausgeben“</b>. Die Überwachung ist nur zum Mithören auf deinem Kopfhörer. Nimmt OBS auch deinen Desktop-Ton auf und hörst du über dasselbe Gerät mit, kann der Schlag-Ton <b>doppelt</b> (mit Echo) im Stream landen. Klingt er doppelt: Überwachung wieder auf <b>„Überwachung aus“</b> stellen. Der Ton geht trotzdem in den Stream.</li>
+</ol>
+
+<h2>6. Reihenfolge der Quellen</h2>
+<p>In der Liste <b>Quellen</b> von oben nach unten (mit der Maus ziehen):</p>
+<ol>
+<li><span class="wert">Turnier-Folie</span> (ganz oben)</li>
+<li><span class="wert">Kamera</span> und <span class="wert">Discord Pegel</span></li>
+<li><span class="wert">chess.com</span> (ganz unten)</li>
+</ol>
+
+<div class="kasten gut"><b>Woran erkennst du, dass es geklappt hat?</b>
+<ol>
+<li>Der Co-Moderator sieht in seinem Cockpit „Folie beim Streamer: verbunden“.</li>
+<li>Er schaltet „Turnier“: Du siehst den grünen Rahmen. In der Mitte dein chess.com-Brett ohne Lücke, links deine Kamera, rechts der Discord-Pegel.</li>
+<li>Der Co-Moderator spricht in Discord: Sein Kreis rechts leuchtet violett.</li>
+<li>Er schaltet „Intro“: Das ganze Bild wird zum Intro mit Countdown. Danach kommt von selbst der Rahmen zurück.</li>
+<li>Er spielt das Logo-Intro ab: etwa 7 Sekunden. Die Figuren landen, ein Block stürzt herab und schleudert sie weg, dann setzt die Krone auf, mit drei Schlägen. Beim Umschalten (zum Beispiel Turnier → Pause) fährt kurz ein dunkler Vorhang mit Logo durchs Bild. Der Regler <span class="wert">Turnier-Folie</span> im Audio-Mixer schlägt aus.</li>
+</ol></div>
+
+<h2>Falls etwas nicht geht</h2>
+<ul>
+<li><b>Folie ausschalten:</b> In der Quellenliste beim Eintrag <span class="wert">Turnier-Folie</span> auf das Auge klicken. Dann siehst du nur deine eigenen Quellen. Wieder einschalten: noch einmal aufs Auge.</li>
+<li><b>Folie zeigt nichts:</b> Rechtsklick auf <span class="wert">Turnier-Folie</span> → <b>Eigenschaften</b> → unten <b>Aktuelle Seite neu laden</b>. Sie holt sich den aktuellen Stand von selbst.</li>
+<li><b>Brett verschwunden:</b> Bei <span class="wert">chess.com</span> die Fensterübereinstimmungspriorität prüfen (Schritt 2.4).</li>
+</ul>
+
+<h2>Für Hochkant-Clips (9:16)</h2>
+<p class="klein">In „Turnier“ liegen Kamera und Brett so, dass ein Clip-Programm beide sauber ausschneiden und untereinander setzen kann: Kamera x 40, y 128, 516 × 330 und Brett x 576, y 128, 768 × 864 (auf 1080 Breite gebracht: 1080 × 691 plus 1080 × 1215, passt in 1080 × 1920).</p>
+</div>
+<script>
+const link = (window.TURNIER_CONFIG || {}).folienLink || new URL('./', location.href).href;
+document.getElementById('link').value = link + '?k=…';
+fetch('discord-pegel.css').then(r => r.text()).then(t => (document.getElementById('css').value = t))
+  .catch(() => (document.getElementById('css').value = 'Bitte die Datei discord-pegel.css neben dieser Seite öffnen und ihren Inhalt nehmen.'));
+function kopieren(id) { const el = document.getElementById(id); el.select(); try { navigator.clipboard.writeText(el.value); } catch (e) { document.execCommand('copy'); } }
+</script>
+</body>
+</html>
