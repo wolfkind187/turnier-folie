@@ -107,14 +107,14 @@
         <span class="st-live"><i></i>LIVE</span>
       </div>
     </header>
-    <aside class="st-rang" id="st-rang">
-      <div class="st-rang-titel">Rangliste</div>
-      <ol id="st-rang-liste"></ol>
-    </aside>
-    <div class="st-discord"><div class="st-discord-loch"></div><div class="st-discord-name"><span data-feld="comod"></span> · Co-Moderation</div></div>
     <div class="st-unten">
-      <div class="st-schild"><div class="st-schild-name" data-feld="streamer"></div><div class="st-schild-zeile" data-feld="hostZeile"></div></div>
+      <div class="st-schild" id="st-schild"><div class="st-schild-name" data-feld="streamer"></div><div class="st-schild-zeile" data-feld="hostZeile"></div></div>
       <div class="st-karte" id="st-karte"></div>
+      <div class="st-spalte">
+        <aside class="st-rang" id="st-rang"><div class="st-rang-titel">Rangliste</div><ol id="st-rang-liste"></ol></aside>
+        <!-- Co-Moderator: Der Kreis ist die OBS-Quelle „Discord Pegel“ und liegt fest unter dem Loch (x 1490, y 880, 112 × 112) -->
+        <div class="st-comod" id="st-comod"><div class="st-comod-kreis"></div><div class="st-comod-text"><div class="st-comod-name" data-feld="comod"></div><div class="st-comod-rolle">Co-Moderation</div></div></div>
+      </div>
     </div>
     <div class="st-band" id="st-band"><div class="st-band-spur" id="st-band-spur"></div></div>
   </section>

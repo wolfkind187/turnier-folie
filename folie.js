@@ -29,9 +29,10 @@
       'H' + (x + r) + 'A' + r + ',' + r + ' 0 0 1 ' + x + ',' + (y + h - r) +
       'V' + (y + r) + 'A' + r + ',' + r + ' 0 0 1 ' + (x + r) + ',' + y + 'Z';
   }
-  function rahmenZeichnen() {
+  function rahmenZeichnen(mitRechts) {
+    if (mitRechts === undefined) mitRechts = true;
     const svg = document.getElementById('rahmen-flaeche');
-    const loecher = Object.values(AUS).map(a => rund(a.x, a.y, a.w, a.h, R)).join('');
+    const loecher = Object.keys(AUS).filter(k => k !== 'rechts' || mitRechts).map(k => { const a = AUS[k]; return rund(a.x, a.y, a.w, a.h, R); }).join('');
     const rand = (a, farbe, sw) => {
       const d = sw / 2;
       return '<path d="' + rund(a.x - d, a.y - d, a.w + sw, a.h + sw, R + d) + '" fill="none" stroke="' + farbe + '" stroke-width="' + sw + '"/>';
@@ -42,7 +43,7 @@
       '<path fill-rule="evenodd" fill="url(#hg)" d="M0,0H1920V1080H0Z' + loecher + '"/>' +
       '<path fill-rule="evenodd" fill="url(#glanz)" d="M0,0H1920V1080H0Z' + loecher + '"/>' +
       '<line x1="40" y1="104" x2="1880" y2="104" stroke="#B9A0F5" stroke-opacity=".55" stroke-width="1.5"/>' +
-      rand(AUS.mitte, '#2E9E52', 4) + rand(AUS.links, '#B9A0F5', 2) + rand(AUS.rechts, '#B9A0F5', 2);
+      rand(AUS.mitte, '#2E9E52', 4) + rand(AUS.links, '#B9A0F5', 2) + (mitRechts ? rand(AUS.rechts, '#B9A0F5', 2) : '');
   }
   rahmenZeichnen();
 
@@ -92,6 +93,7 @@
       el.closest('.platz').classList.toggle('leer', !wert);
     });
     startseiteSetzen(d);
+    sichtbarSetzen(d);
   }
 
   function countdownText(ms) {
@@ -136,7 +138,7 @@
       document.getElementById('countdown').textContent = countdownText(z.introEnde - V.jetzt());
       if (!tick) tick = setInterval(() => zeichnen(), 200);
     } else if (tick) { clearInterval(tick); tick = null; }
-    if (modus !== angezeigt) obsSzeneAbgleichen(modus);
+    obsSzeneAbgleichen(modus, sichtbar(d).comod);
     if (modus === 'startseite') bandStarten();
     angezeigt = modus;
   }
@@ -176,7 +178,6 @@
     }
     // Laufband
     const text = (d.laufband || '').toString().trim();
-    $id('startseite').classList.toggle('ohne-band', !text);
     $id('st-band').dataset.leer = text ? '0' : '1';
     if (text !== bandText) {
       bandText = text;
@@ -199,20 +200,44 @@
   }
   uhrStellen(); setInterval(uhrStellen, 1000);
 
-  // ---- OBS-Szene: Startseite (Kamera groß) oder Haupt-Szene (Turnier-Rahmen) ----
-  // Pflicht (FAB-071-02): nur zwischen den beiden eigenen Chess-Cup-Szenen und nur, wenn OBS gerade auf einer
-  // davon steht. Steht der Streamer woanders, passiert nichts. Braucht in OBS die Seitenberechtigung der Quelle.
+  // ---- Schalter „Was ist zu sehen“ (FAB-071-03) ----
+  const SICHTBAR = { titel: true, rocky: true, comod: true, rangliste: true, infokarte: true, laufband: true };
+  function sichtbar(d) { return Object.assign({}, SICHTBAR, (d && d.sichtbar) || {}); }
+  let rechtsGezeichnet = true;
+  function sichtbarSetzen(d) {
+    const s = sichtbar(d), st = $id('startseite');
+    Object.keys(SICHTBAR).forEach(k => st.classList.toggle('aus-' + k, !s[k]));
+    buehne.classList.toggle('ohne-comod', !s.comod);
+    if (rechtsGezeichnet !== !!s.comod) { rechtsGezeichnet = !!s.comod; rahmenZeichnen(rechtsGezeichnet); }
+  }
+
+  // ---- OBS-Szene passend zur Ansicht ----
+  // Vier eigene Szenen: Turnier / Startseite, je mit und ohne Co-Moderator (Discord-Kreis ist eine OBS-Quelle).
+  // Pflicht: nur zwischen den eigenen Chess-Cup-Szenen und nur, wenn OBS gerade auf einer davon steht.
+  // Steht der Streamer woanders, passiert nichts. Braucht in OBS die Seitenberechtigung der Quelle.
   const SZ = (window.TURNIER_CONFIG || {}).obsSzenen || {};
-  function obsSzeneAbgleichen(modus) {
+  const SZ_ALT = SZ.alt || {};
+  const UNSERE = [SZ.turnier, SZ.turnierOhne, SZ.start, SZ.startOhne, SZ_ALT.turnier, SZ_ALT.start].filter(Boolean);
+  let letzteSzene = null;
+  function obsSzeneAbgleichen(modus, mitComod) {
     const o = window.obsstudio;
-    if (VORSCHAU || !o || typeof o.getCurrentScene !== 'function' || typeof o.setCurrentScene !== 'function' || !SZ.haupt || !SZ.start) return;
-    const ziel = modus === 'startseite' ? SZ.start : SZ.haupt;
+    const start = modus === 'startseite';
+    const schluessel = start + '|' + !!mitComod;
+    if (schluessel === letzteSzene) return;
+    letzteSzene = schluessel;
+    if (VORSCHAU || !o || typeof o.getCurrentScene !== 'function' || typeof o.setCurrentScene !== 'function') return;
+    const wunsch = start ? (mitComod ? SZ.start : SZ.startOhne) : (mitComod ? SZ.turnier : SZ.turnierOhne);
+    const ersatz = start ? SZ_ALT.start : SZ_ALT.turnier; // alte OBS-Datei: nur zwei Szenen
     try {
       o.getCurrentScene(s => {
         const jetzt = s && s.name;
-        if (!jetzt || jetzt === ziel) return;
-        if (jetzt !== SZ.haupt && jetzt !== SZ.start) return; // fremde Szene: nicht anfassen
-        o.setCurrentScene(ziel);
+        if (!jetzt || UNSERE.indexOf(jetzt) < 0) return; // fremde Szene: nicht anfassen
+        const weiter = vorhanden => {
+          const ziel = !vorhanden || vorhanden.indexOf(wunsch) >= 0 ? wunsch : (vorhanden.indexOf(ersatz) >= 0 ? ersatz : null);
+          if (ziel && ziel !== jetzt) o.setCurrentScene(ziel);
+        };
+        if (typeof o.getScenes === 'function') o.getScenes(liste => weiter(Array.isArray(liste) ? liste : null));
+        else weiter(null);
       });
     } catch (e) { /* ohne Berechtigung: nichts tun */ }
   }
