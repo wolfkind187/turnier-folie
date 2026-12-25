@@ -177,12 +177,15 @@
       }, 8000);
     }
     // Laufband
-    const text = (d.laufband || '').toString().trim();
-    $id('st-band').dataset.leer = text ? '0' : '1';
+    // Liste von Meldungen (alter Stand: ein einzelner Text). Leere fallen weg, nach jeder Meldung eine Krone (CSS).
+    const meldungen = (Array.isArray(d.laufband) ? d.laufband : [d.laufband]).map(s => (s || '').toString().trim()).filter(Boolean);
+    const text = JSON.stringify(meldungen);
+    $id('st-band').dataset.leer = meldungen.length ? '0' : '1';
     if (text !== bandText) {
       bandText = text;
       const spur = $id('st-band-spur'); spur.innerHTML = '';
-      if (text) for (let i = 0; i < 2; i++) { const s = document.createElement('span'); s.textContent = text; spur.appendChild(s); }
+      // zweimal hintereinander, damit die Schleife ohne Sprung weiterläuft
+      if (meldungen.length) for (let i = 0; i < 2; i++) meldungen.forEach(m => { const s = document.createElement('span'); s.textContent = m; spur.appendChild(s); });
       bandStarten();
     }
   }

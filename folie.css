@@ -184,6 +184,8 @@ body { width: 100vw; height: 100vh; font-family: Inter, system-ui, sans-serif; c
 .st-titel { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 40px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .st-rechts { margin-left: auto; display: flex; align-items: center; gap: 22px; white-space: nowrap; font-size: 24px; }
 .st-format { color: var(--flieder); font-weight: 600; }
+.st-runde { color: var(--gold); font-weight: 700; }
+.st-runde:empty, .st-format:empty { display: none; }
 .st-uhr { color: var(--perg); font-variant-numeric: tabular-nums; }
 .st-live { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 20px; letter-spacing: 2px; color: #fff; background: #c62828; padding: 4px 14px 4px 12px; border-radius: 8px; }
 .st-live i { width: 11px; height: 11px; border-radius: 50%; background: #fff; animation: stLive 1.4s ease-in-out infinite; }
@@ -227,8 +229,8 @@ body { width: 100vw; height: 100vh; font-family: Inter, system-ui, sans-serif; c
 
 .st-band { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; overflow: hidden; background: #0A110Def; border-top: 2px solid #C9A24E88; }
 .st-band-spur { position: absolute; top: 0; left: 0; height: 100%; display: flex; white-space: nowrap; will-change: transform; animation: stBand 30s linear infinite; }
-.st-band-spur span { padding: 0 60px; line-height: 56px; font-size: 26px; color: var(--perg); }
-.st-band-spur span::after { content: "♛"; margin-left: 120px; color: var(--gold); }
+.st-band-spur span { padding: 0 40px; line-height: 56px; font-size: 26px; color: var(--perg); }
+.st-band-spur span::after { content: "♛"; margin-left: 80px; color: var(--gold); }
 @keyframes stBand { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .p-vollbild { inset: 0; border-radius: 0; font-size: 40px; }
 
