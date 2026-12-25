@@ -84,7 +84,7 @@
       if (hülle) hülle.dataset.leer = wert ? '0' : '1';
     });
     // Sieger: eigene Felder, sonst Platz 1–3 aus der Rangliste (kein doppeltes Eintippen)
-    const rang = (d.rangliste || []).map(r => ((r && r.name) || '').trim()).filter(Boolean);
+    const rang = window.Rangliste.sortieren(d.rangliste).map(r => r.name); // gleiche Sortierung wie die Rangliste
     const s = [0, 1, 2].map(n => ((d.sieger || [])[n] || '').trim() || rang[n] || '');
     document.querySelectorAll('[data-sieger]').forEach(el => {
       const wert = (s[+el.dataset.sieger] || '').trim();
@@ -147,14 +147,12 @@
   function startseiteSetzen(d) {
     // Rangliste: nur gefüllte Zeilen, ganz leer = ausgeblendet
     const liste = $id('st-rang-liste'); liste.innerHTML = '';
-    (d.rangliste || []).forEach(r => {
-      const name = ((r && r.name) || '').trim(); if (!name) return;
+    // sortiert nach Punkten, dann Feinwertung (folie/rangliste.js); gleicher Stand = gleicher Platz
+    window.Rangliste.sortieren(d.rangliste).slice(0, 5).forEach(r => {
       const li = document.createElement('li');
-      const p = ((r && r.punkte) || '').toString().trim();
       li.innerHTML = '<b></b><span class="n"></span><span class="p"></span>';
-      const platz = liste.children.length + 1; // ohne Lücke durchgezählt
-      li.children[0].textContent = platz; li.children[1].textContent = name; li.children[2].textContent = p;
-      if (platz <= 3) li.className = 'platz-' + platz;
+      li.children[0].textContent = r.platz; li.children[1].textContent = r.name; li.children[2].textContent = r.punkte;
+      if (r.platz <= 3) li.className = 'platz-' + r.platz;
       liste.appendChild(li);
     });
     $id('st-rang').dataset.leer = liste.children.length ? '0' : '1';
