@@ -121,6 +121,32 @@ ${kreis(466, 148, 30, 30)}${txt(84, 250, 'Auf den Pfeil klicken: Die Datei lande
         knopf(430, 256, 90, 'OK', true) + knopf(530, 256, 100, 'Abbrechen'));
       return obs({ quellen: true, markiert: 3, dialog: d, kreise: [[204, 436, 208, 22], [250, 132, 360, 28], [430, 256, 90, 28]] });
     },
+    // 7a) StreamKit-Seite im Browser
+    streamkitStart() {
+      return `<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect width="800" height="300" rx="10" fill="#e9ebee"/><rect width="800" height="44" rx="10" fill="#d4d7dc"/>
+<rect x="60" y="10" width="520" height="24" rx="12" fill="#fff" stroke="#b9bec6"/>${txt(78, 27, 'streamkit.discord.com/overlay', { g: 14, f: '#202225' })}
+${txt(400, 96, 'OVERLAY FOR OBS & XSPLIT', { g: 20, b: true, m: true, f: '#2b2d31' })}
+<rect x="150" y="116" width="150" height="70" rx="6" fill="#5865f2" opacity=".35"/><rect x="325" y="116" width="150" height="70" rx="6" fill="#5865f2" opacity=".35"/><rect x="500" y="116" width="150" height="70" rx="6" fill="#5865f2" opacity=".35"/>
+<rect x="240" y="212" width="150" height="36" rx="4" fill="#5865f2"/>${txt(315, 235, 'Install for OBS', { g: 15, m: true, b: true, f: '#fff' })}
+<rect x="410" y="212" width="150" height="36" rx="4" fill="#5865f2"/>${txt(485, 235, 'Install for XSplit', { g: 15, m: true, b: true, f: '#fff' })}
+${kreis(240, 212, 150, 36)}${kreis(60, 10, 520, 24)}</svg>`;
+    },
+    // 8a) Voice Widget: Server, Channel, weißes Adressfeld (kein Copy-Knopf)
+    streamkitAdresse() {
+      return `<svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect width="800" height="330" rx="10" fill="#e9ebee"/>
+<rect x="20" y="16" width="130" height="30" rx="4" fill="#d4d7dc"/>${txt(85, 36, 'STATUS WIDGET', { g: 12, m: true, f: '#4f545c' })}
+<rect x="156" y="16" width="130" height="30" rx="4" fill="#d4d7dc"/>${txt(221, 36, 'CHAT WIDGET', { g: 12, m: true, f: '#4f545c' })}
+<rect x="292" y="16" width="130" height="30" rx="4" fill="#5865f2"/>${txt(357, 36, 'VOICE WIDGET', { g: 12, m: true, b: true, f: '#fff' })}
+${txt(24, 84, 'Server', { g: 14, b: true, f: '#2b2d31' })}<rect x="24" y="92" width="250" height="30" rx="4" fill="#fff" stroke="#b9bec6"/>${txt(34, 112, 'unser Server', { g: 14, f: '#202225' })}
+${txt(24, 150, 'Channel', { g: 14, b: true, f: '#2b2d31' })}<rect x="24" y="158" width="250" height="30" rx="4" fill="#fff" stroke="#b9bec6"/>${txt(34, 178, 'Moderatoren-Channel', { g: 14, f: '#202225' })}
+<rect x="310" y="76" width="470" height="30" rx="4" fill="#fff" stroke="#8e9297"/>${txt(320, 96, 'https://streamkit.discord.com/overlay/voice/…', { g: 13, f: '#202225' })}
+<rect x="310" y="116" width="470" height="196" rx="6" fill="#36393f"/>
+<circle cx="350" cy="160" r="20" fill="#7a6bd6"/>${txt(380, 166, 'Wolfkind', { g: 15, f: '#fff' })}<circle cx="350" cy="210" r="20" fill="#5b8f6e"/>${txt(380, 216, 'RockDLee', { g: 15, f: '#fff' })}
+${kreis(292, 16, 130, 30)}${kreis(24, 92, 250, 30)}${kreis(24, 158, 250, 30)}${kreis(310, 76, 470, 30)}
+<rect x="470" y="268" width="300" height="34" rx="6" fill="#ff3b3b"/>${txt(620, 291, 'ins weiße Feld: Strg+A, Strg+C', { g: 15, m: true, b: true, f: '#fff' })}</svg>`;
+    },
     // 7) Discord erlauben
     discordErlauben() {
       return `<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img">

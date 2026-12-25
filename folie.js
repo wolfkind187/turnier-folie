@@ -64,14 +64,14 @@
   let zustand = null;
   let tick = null;
   const gesehen = new Set();
-  const EBENEN = { intro: 'intro', turnier: 'rahmen', pause: 'rahmen', sieger: 'sieger', abschied: 'abschied', aus: null };
+  const EBENEN = { intro: 'intro', startseite: 'startseite', turnier: 'rahmen', pause: 'rahmen', sieger: 'sieger', abschied: 'abschied', aus: null };
   // Standardtexte, falls ein älteres Cockpit die Felder noch nicht schickt
-  const STANDARD = { abschiedTitel: 'Danke, dass ihr dabei wart', abschiedZeile: "Bis zum nächsten Royal Rocky's Chess Cup" };
+  const STANDARD = { hostZeile: "Host · Royal Rocky's Chess Club", abschiedTitel: 'Danke, dass ihr dabei wart', abschiedZeile: "Bis zum nächsten Royal Rocky's Chess Cup" };
 
   function wirksamerModus(z) {
     if (!z) return 'aus';
     if (z.modus === 'intro') {
-      if (!z.introEnde || z.introEnde - V.jetzt() <= 0) return 'turnier';
+      if (!z.introEnde || z.introEnde - V.jetzt() <= 0) return 'startseite'; // nach dem Countdown: Startseite (FAB-071-02)
     }
     return EBENEN.hasOwnProperty(z.modus) ? z.modus : 'aus';
   }
@@ -83,12 +83,15 @@
       const hülle = el.closest('.preis') || (el.classList.contains('kopf-unter') ? el : null);
       if (hülle) hülle.dataset.leer = wert ? '0' : '1';
     });
-    const s = d.sieger || [];
+    // Sieger: eigene Felder, sonst Platz 1–3 aus der Rangliste (kein doppeltes Eintippen)
+    const rang = (d.rangliste || []).map(r => ((r && r.name) || '').trim()).filter(Boolean);
+    const s = [0, 1, 2].map(n => ((d.sieger || [])[n] || '').trim() || rang[n] || '');
     document.querySelectorAll('[data-sieger]').forEach(el => {
       const wert = (s[+el.dataset.sieger] || '').trim();
       el.textContent = wert;
       el.closest('.platz').classList.toggle('leer', !wert);
     });
+    startseiteSetzen(d);
   }
 
   function countdownText(ms) {
@@ -123,7 +126,7 @@
     buehne.className = buehne.className.replace(/\bmodus-\S+/g, '').trim() + ' modus-' + modus;
     buehne.classList.toggle('pause-deckend', !d.pauseDurchsichtig);
     const ebene = EBENEN[modus];
-    ['intro', 'rahmen', 'sieger', 'abschied'].forEach(id => {
+    ['intro', 'startseite', 'rahmen', 'sieger', 'abschied'].forEach(id => {
       const el = document.getElementById(id);
       const an = id === ebene;
       if (an && !el.classList.contains('an') && id === 'sieger') { void el.offsetWidth; }
@@ -133,7 +136,87 @@
       document.getElementById('countdown').textContent = countdownText(z.introEnde - V.jetzt());
       if (!tick) tick = setInterval(() => zeichnen(), 200);
     } else if (tick) { clearInterval(tick); tick = null; }
+    if (modus !== angezeigt) obsSzeneAbgleichen(modus);
+    if (modus === 'startseite') bandStarten();
     angezeigt = modus;
+  }
+
+  // ---- Startseite: Rangliste, wechselnde Infokarte, Laufband, Uhr ----
+  const $id = id => document.getElementById(id);
+  let karten = [], kartenNr = 0, kartenTakt = null, bandText = null;
+  function startseiteSetzen(d) {
+    // Rangliste: nur gefüllte Zeilen, ganz leer = ausgeblendet
+    const liste = $id('st-rang-liste'); liste.innerHTML = '';
+    (d.rangliste || []).forEach(r => {
+      const name = ((r && r.name) || '').trim(); if (!name) return;
+      const li = document.createElement('li');
+      const p = ((r && r.punkte) || '').toString().trim();
+      li.innerHTML = '<b></b><span class="n"></span><span class="p"></span>';
+      const platz = liste.children.length + 1; // ohne Lücke durchgezählt
+      li.children[0].textContent = platz; li.children[1].textContent = name; li.children[2].textContent = p;
+      if (platz <= 3) li.className = 'platz-' + platz;
+      liste.appendChild(li);
+    });
+    $id('st-rang').dataset.leer = liste.children.length ? '0' : '1';
+    // Infokarten: nur gefüllte, wechseln alle 8 s
+    const neu = [['Preis', d.preis], ['Gewinnspiel', d.gewinnspiel], ['Club beitreten', d.clubBeitreten]]
+      .map(([t, x]) => [t, (x || '').toString().trim()]).filter(k => k[1]);
+    if (JSON.stringify(neu) !== JSON.stringify(karten)) {
+      karten = neu; kartenNr = 0;
+      const box = $id('st-karte'); box.innerHTML = '';
+      karten.forEach(([t, x], i) => {
+        const k = document.createElement('div'); k.className = 'st-karte-eintrag' + (i === 0 ? ' an' : '');
+        k.innerHTML = '<div class="t"></div><div class="x"></div>'; k.children[0].textContent = t; k.children[1].textContent = x;
+        box.appendChild(k);
+      });
+      box.dataset.leer = karten.length ? '0' : '1';
+      clearInterval(kartenTakt); kartenTakt = null;
+      if (karten.length > 1) kartenTakt = setInterval(() => {
+        const e = box.children; if (!e.length) return;
+        e[kartenNr % e.length].classList.remove('an'); kartenNr++; e[kartenNr % e.length].classList.add('an');
+      }, 8000);
+    }
+    // Laufband
+    const text = (d.laufband || '').toString().trim();
+    $id('startseite').classList.toggle('ohne-band', !text);
+    $id('st-band').dataset.leer = text ? '0' : '1';
+    if (text !== bandText) {
+      bandText = text;
+      const spur = $id('st-band-spur'); spur.innerHTML = '';
+      if (text) for (let i = 0; i < 2; i++) { const s = document.createElement('span'); s.textContent = text; spur.appendChild(s); }
+      bandStarten();
+    }
+  }
+  // Tempo gleichmäßig (etwa 110 Pixel pro Sekunde), egal wie lang der Text ist. Nur Verschieben: rechnet die Grafikkarte.
+  function bandStarten() {
+    const spur = $id('st-band-spur'); if (!spur.firstChild) return;
+    const breite = spur.scrollWidth / 2;
+    if (breite > 0) spur.style.animationDuration = (breite / 110).toFixed(1) + 's';
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(bandStarten);
+  function uhrStellen() {
+    const t = new Date(V.jetzt());
+    const zz = n => String(n).padStart(2, '0');
+    $id('st-uhr').textContent = zz(t.getDate()) + '.' + zz(t.getMonth() + 1) + '.' + t.getFullYear() + ' · ' + zz(t.getHours()) + ':' + zz(t.getMinutes());
+  }
+  uhrStellen(); setInterval(uhrStellen, 1000);
+
+  // ---- OBS-Szene: Startseite (Kamera groß) oder Haupt-Szene (Turnier-Rahmen) ----
+  // Pflicht (FAB-071-02): nur zwischen den beiden eigenen Chess-Cup-Szenen und nur, wenn OBS gerade auf einer
+  // davon steht. Steht der Streamer woanders, passiert nichts. Braucht in OBS die Seitenberechtigung der Quelle.
+  const SZ = (window.TURNIER_CONFIG || {}).obsSzenen || {};
+  function obsSzeneAbgleichen(modus) {
+    const o = window.obsstudio;
+    if (VORSCHAU || !o || typeof o.getCurrentScene !== 'function' || typeof o.setCurrentScene !== 'function' || !SZ.haupt || !SZ.start) return;
+    const ziel = modus === 'startseite' ? SZ.start : SZ.haupt;
+    try {
+      o.getCurrentScene(s => {
+        const jetzt = s && s.name;
+        if (!jetzt || jetzt === ziel) return;
+        if (jetzt !== SZ.haupt && jetzt !== SZ.start) return; // fremde Szene: nicht anfassen
+        o.setCurrentScene(ziel);
+      });
+    } catch (e) { /* ohne Berechtigung: nichts tun */ }
   }
 
   function annehmen(z) {
@@ -255,5 +338,5 @@
       annehmen(z);
     }, (status, text) => messen(null, false, status + (text ? ': ' + text : '')));
   }
-  window.Folie = { annehmen, effektAbspielen, wirksamerModus, countdownText };
+  window.Folie = { annehmen, effektAbspielen, wirksamerModus, countdownText, obsSzeneAbgleichen };
 })();

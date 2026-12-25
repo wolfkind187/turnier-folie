@@ -25,6 +25,10 @@ h2 { font-size: 26px; margin: 46px 0 12px; }
 .haken { list-style: none; padding: 0; font-size: 21px; }
 .haken li { margin: 10px 0; } .haken li::before { content: "☐  "; color: var(--gold); }
 .klein { font-size: 16px; color: var(--mut); }
+.klicks { padding-left: 26px; } .klicks li { margin: 10px 0; }
+.woran { display: block; font-size: 16px; color: var(--kraft); margin-top: 3px; }
+.falls { margin-top: 12px; padding: 10px 14px; border-left: 5px solid var(--gold); background: #2a2410; border-radius: 6px; font-size: 17px; }
+.falls ol { margin: 6px 0; padding-left: 24px; }
 a { color: var(--flieder); }
 .profi { margin-top: 50px; padding-top: 18px; border-top: 1px solid var(--linie); }
 </style>
@@ -57,7 +61,7 @@ a { color: var(--flieder); }
 <div class="schritt"><h3><span class="nr">4</span>Die Turnier-Szene einschalten</h3>
 <p>Oben wieder auf <b>Szenensammlung</b> klicken. Ganz unten <b>Royal Rocky's Chess Cup</b> anklicken.</p>
 <div class="skizze" data-skizze="sammlungWaehlen"></div>
-<div class="richtig"><b>So ist es richtig:</b> Unten bei „Quellen“ stehen vier Einträge: Turnier-Folie, Discord Pegel, Kamera, chess.com.</div></div>
+<div class="richtig"><b>So ist es richtig:</b> Unten bei „Quellen“ stehen vier Einträge: Turnier-Folie, Discord Pegel, Kamera, chess.com. Bei „Szenen“ stehen zwei: Royal Rocky's Chess Cup und Chess Cup – Startseite.</div></div>
 
 <div class="schritt"><h3><span class="nr">5</span>Deine Kamera auswählen</h3>
 <p>Unten bei Quellen doppelt auf <b>Kamera</b> klicken. Bei „Gerät“ deine Kamera auswählen. <b>OK</b> klicken.</p>
@@ -70,15 +74,46 @@ a { color: var(--flieder); }
 <div class="richtig"><b>So ist es richtig:</b> In der Mitte siehst du dein Brett mit beiden Namen und Uhren. Passt es nicht genau: Screenshot an Wolfkind.</div></div>
 
 <div class="schritt"><h3><span class="nr">7</span>Discord erlauben</h3>
-<p>Die Discord-App muss offen sein. Diesen Link öffnen: <a href="https://streamkit.discord.com/overlay" target="_blank" rel="noopener">streamkit.discord.com/overlay</a> → auf <b>Install for OBS</b> klicken → in Discord auf <b>Autorisieren</b> klicken.</p>
-<div class="skizze" data-skizze="discordErlauben"></div>
-<div class="richtig"><b>So ist es richtig:</b> Discord fragt nicht mehr. Die StreamKit-Seite bleibt offen.</div></div>
+<p>Die <b>Discord-App</b> auf dem PC muss offen und angemeldet sein. Dann der Reihe nach:</p>
+<ol class="klicks">
+<li>Den Browser öffnen (Chrome, Brave oder Edge). Oben in die Adresszeile <b>streamkit.discord.com/overlay</b> tippen, <b>Enter</b> drücken.
+  <span class="woran">Woran erkennst du es? Oben steht „Overlay for OBS &amp; XSplit“, darunter zwei blaue Knöpfe.</span></li>
+<li>Auf den blauen Knopf <b>Install for OBS</b> klicken.
+  <span class="woran">Woran erkennst du es? Die Discord-App springt nach vorne und fragt „StreamKit Overlay möchte auf dein Discord-Konto zugreifen“.</span></li>
+<li>In der Discord-App ganz unten auf den blauen Knopf <b>Autorisieren</b> klicken.
+  <span class="woran">Woran erkennst du es? Discord fragt nichts mehr. Im Browser steht weiter die StreamKit-Seite.</span></li>
+</ol>
+<div class="skizze" data-skizze="streamkitStart"></div>
+<div class="skizze" data-skizze="discordErlauben" style="margin-top:10px"></div>
+<div class="falls"><b>Steht im Browser „Can't connect to the Discord client“?</b> Dann blockt der Browser die Verbindung zur Discord-App.
+<ol>
+<li>Links neben der Adresse auf das kleine Symbol klicken (Schloss oder Schieberegler).</li>
+<li><b>Website-Einstellungen</b> anklicken.</li>
+<li>Den Eintrag für <b>lokales Netzwerk</b> suchen (heißt je nach Browser auch „Zugriff auf lokales Netzwerk“ oder „Localhost“) und auf <b>Zulassen</b> stellen.</li>
+<li>Zurück zur StreamKit-Seite, <b>F5</b> drücken, noch einmal <b>Install for OBS</b>.</li>
+</ol>
+Klappt es dann immer noch nicht: dasselbe in <b>Microsoft Edge</b> machen (ist auf jedem Windows-PC). Bleibt es hängen: Screenshot an Wolfkind.</div>
+<div class="richtig"><b>So ist es richtig:</b> Discord hat einmal gefragt, du hast „Autorisieren“ geklickt, keine Fehlermeldung.</div></div>
 
 <div class="schritt"><h3><span class="nr">8</span>Discord-Kreis einfügen</h3>
-<p><b>Nur wenn rechts oben im Bild „Hier fehlt noch die Discord-Adresse“ steht.</b> Sonst diesen Schritt überspringen.</p>
-<p>Auf der StreamKit-Seite: <b>Voice Widget</b> → bei „Server“ unseren Server wählen, bei „Kanal“ den <b>Moderatoren-Channel</b> → rechts oben die Adresse mit <b>Copy</b> kopieren. Dann in OBS doppelt auf <b>Discord Pegel</b> klicken, bei <b>URL</b> alles markieren (Strg + A), einfügen (Strg + V), <b>OK</b>.</p>
-<div class="skizze" data-skizze="discordUrl"></div>
-<div class="richtig"><b>So ist es richtig:</b> Der gelbe Hinweis ist weg. Wenn Wolfkind im Sprachkanal spricht, leuchtet rechts oben sein Kreis violett.</div></div>
+<p><b>Nur wenn in OBS rechts oben im Bild „Hier fehlt noch die Discord-Adresse“ steht.</b> Sonst diesen Schritt überspringen.</p>
+<ol class="klicks">
+<li>Auf der StreamKit-Seite (aus Schritt 7) oben auf den Reiter <b>VOICE WIDGET</b> klicken.
+  <span class="woran">Woran erkennst du es? Links stehen jetzt die Felder „Server“ und „Channel“.</span></li>
+<li>Bei <b>Server</b> auf „Select a Server“ klicken und <b>unseren Server</b> wählen.</li>
+<li>Bei <b>Channel</b> auf „Select a Channel“ klicken und den <b>Moderatoren-Channel</b> wählen.
+  <span class="woran">Woran erkennst du es? Rechts erscheint eine Vorschau mit den Leuten im Sprachkanal, darüber ein weißes Feld mit einer langen Adresse (fängt mit https://streamkit.discord.com an).</span></li>
+<li><b>Es gibt keinen „Copy“-Knopf.</b> Darum: einmal in das <b>weiße Adressfeld</b> rechts klicken, dann <b>Strg + A</b> drücken (alles wird blau markiert), dann <b>Strg + C</b> (kopiert).</li>
+<li>Zu OBS wechseln. Unten bei Quellen doppelt auf <b>Discord Pegel</b> klicken.
+  <span class="woran">Woran erkennst du es? Ein Fenster „Eigenschaften für 'Discord Pegel'“ geht auf, oben steht das Feld „URL“.</span></li>
+<li>Einmal in das Feld <b>URL</b> klicken, <b>Strg + A</b>, dann <b>Strg + V</b> (fügt die Adresse ein). Unten auf <b>OK</b> klicken.</li>
+</ol>
+<div class="skizze" data-skizze="streamkitAdresse"></div>
+<div class="skizze" data-skizze="discordUrl" style="margin-top:10px"></div>
+<div class="richtig"><b>So ist es richtig:</b> Der gelbe Hinweis ist weg. Wenn Wolfkind im Sprachkanal spricht, leuchtet sein Kreis violett.</div></div>
+
+<div class="schritt"><h3><span class="nr">i</span>Zwei Szenen, du musst nichts tun</h3>
+<p>In OBS gibt es jetzt zwei Szenen: <b>Royal Rocky's Chess Cup</b> (Turnier, Brett in der Mitte) und <b>Chess Cup – Startseite</b> (du groß im Bild). Wolfkind schaltet vom Cockpit aus zwischen beiden um, OBS wechselt dann von selbst. Bist du gerade auf einer <b>anderen</b> Szene von dir, schaltet die Folie dich <b>nie</b> zurück. Du behältst die Kontrolle.</p></div>
 
 <div class="schritt"><h3><span class="nr">✓</span>Fertig: Wolfkind Bescheid sagen</h3>
 <p>Schreib ihm „Fertig“. Er schaltet die Folie einmal durch. Du musst nichts tun.</p>
@@ -89,7 +124,7 @@ a { color: var(--flieder); }
 <ul class="haken">
 <li>Discord-Sprachkanal offen</li>
 <li>chess.com-Fenster offen</li>
-<li>In OBS die Szene <b>Royal Rocky's Chess Cup</b> gewählt</li>
+<li>In OBS die Szene <b>Royal Rocky's Chess Cup</b> oder <b>Chess Cup – Startseite</b> gewählt</li>
 </ul>
 
 <h2>Im Notfall</h2>
